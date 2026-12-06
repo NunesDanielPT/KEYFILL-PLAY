@@ -204,6 +204,8 @@
     this._stopAt = null;
     this._onFrame = options.onFrame || null;
     this._onEnd = null;
+    this.scrollClock = options.scrollClock || 'frame'; // 'live' no ar, 'frame' no editor
+    this.scrollOffset = 0;
     this.root = options.container || null;
     if (this.root) this.mount(this.root);
   }
@@ -220,6 +222,7 @@
     this.stage = stage;
     this.build();
     this.render(this.activeFrame);
+    if (this.scrollClock === 'live') this._scrollTicker();
   };
 
   /** (Re)cria os elementos DOM a partir das camadas. Chamar depois de mudar a estrutura. */
@@ -261,7 +264,7 @@
 
   Composition.prototype.renderLayer = function (el, frame) {
     var layer = el.layer, node = el.node;
-    if (!isLayerActive(layer, frame)) { node.style.display = 'none'; return; }
+    if (!isLayerActive(layer, frame)) { node.style.display = 'none'; el._t0 = null; return; }
     node.style.display = '';
     var s = layerStateAt(layer, frame);
     var w = num(s.width, 100), h = num(s.height, 100);
@@ -286,7 +289,16 @@
     } else if (layer.type === 'text') {
       node.style.background = s.fill || 'transparent';
       var c = el.content;
-      if (el._text !== s.text) { c.textContent = s.text == null ? '' : String(s.text); el._text = s.text; el._fit = null; }
+      var scrollMode = SCROLL_MODES[s.scroll] ? s.scroll : null;
+      if (!scrollMode && el.scroll) {
+        // a rolagem foi desligada: volta ao texto normal
+        el.scroll = null;
+        el._text = undefined;
+        c.innerHTML = '';
+        c.style.display = 'flex';
+        c.style.position = '';
+      }
+      if (!scrollMode && el._text !== s.text) { c.textContent = s.text == null ? '' : String(s.text); el._text = s.text; el._fit = null; }
       c.style.color = s.color || '#ffffff';
       c.style.fontFamily = s.fontFamily || 'Inter, Arial, sans-serif';
       c.style.fontWeight = String(s.fontWeight || 700);
@@ -302,6 +314,11 @@
       var va = s.valign || 'center';
       c.style.alignItems = va === 'top' ? 'flex-start' : va === 'bottom' ? 'flex-end' : 'center';
       var size = num(s.fontSize, 48);
+      if (scrollMode) {
+        c.style.fontSize = size + 'px';
+        this.renderScroll(el, s, w, h, scrollMode, frame);
+        return;
+      }
       if (s.autoFit) {
         // Encolhe o texto até caber na largura da caixa (útil para nomes compridos).
         var key = el._text + '|' + size + '|' + w + '|' + h + '|' + c.style.fontFamily + '|' + c.style.fontWeight;
@@ -329,6 +346,81 @@
       el.content.style.objectFit = s.fit || 'contain';
       node.style.background = s.fill || 'transparent';
     }
+  };
+
+  /* --- Rolagem de texto (rodapés, créditos) ------------------------ */
+
+  /** Segundos de rolagem: relógio real no ar (continua parado no Outro), frames no editor. */
+  Composition.prototype.scrollTime = function (el, frame) {
+    if (this.scrollClock === 'live') {
+      var now = perfNow();
+      if (el._t0 == null) el._t0 = now;
+      return (now - el._t0) / 1000 + this.scrollOffset;
+    }
+    return Math.max(0, (frame - (el.layer.start || 0)) / this.fps) + this.scrollOffset;
+  };
+
+  Composition.prototype.renderScroll = function (el, s, w, h, mode, frame) {
+    var c = el.content, doc = c.ownerDocument;
+    var text = s.text == null ? '' : String(s.text);
+    var horiz = mode === 'toLeft' || mode === 'toRight';
+    if (!el.scroll || el.scroll.mode !== mode || el.scroll.text !== text) {
+      c.innerHTML = '';
+      el.scroll = { mode: mode, text: text, spans: [], size: 0, key: '' };
+      el._text = undefined;
+      el._fit = null;
+    }
+    c.style.display = 'block';
+    c.style.position = 'relative';
+    var sc = el.scroll;
+    var pad = num(s.padding, 0);
+    var innerW = Math.max(1, w - pad * 2), innerH = Math.max(1, h - pad * 2);
+    var self = this;
+    var make = function () {
+      var d = doc.createElement('div');
+      d.textContent = text;
+      d.style.position = 'absolute';
+      d.style.left = '0';
+      d.style.top = horiz ? '50%' : '0';
+      d.style.whiteSpace = horiz ? 'pre' : 'pre-wrap';
+      d.style.width = horiz ? 'auto' : innerW + 'px';
+      d.style.textAlign = s.align || 'left';
+      d.style.willChange = 'transform';
+      c.appendChild(d);
+      sc.spans.push(d);
+      return d;
+    };
+    if (!sc.spans.length) make();
+    var key = [c.style.fontFamily, c.style.fontSize, c.style.fontWeight, c.style.letterSpacing, c.style.textTransform, c.style.fontStyle, innerW, innerH, s.align].join('|');
+    if (sc.key !== key) {
+      sc.spans.forEach(function (d) { d.style.width = horiz ? 'auto' : innerW + 'px'; d.style.textAlign = s.align || 'left'; });
+      sc.size = horiz ? sc.spans[0].offsetWidth : sc.spans[0].offsetHeight;
+      sc.key = key;
+    }
+    var L = horiz ? innerW : innerH;
+    var t = self.scrollTime(el, frame);
+    var list = scrollPositions(mode, L, sc.size, num(s.scrollGap, 80), num(s.scrollSpeed, 120) * t);
+    while (sc.spans.length < list.length) make();
+    sc.spans.forEach(function (d, i) {
+      if (i >= list.length) { d.style.display = 'none'; return; }
+      d.style.display = '';
+      d.style.transform = horiz ? 'translate(' + list[i] + 'px,-50%)' : 'translate(0,' + list[i] + 'px)';
+    });
+  };
+
+  /** Mantém a rolagem a andar enquanto o grafismo está no ar (mesmo parado no Outro). */
+  Composition.prototype._scrollTicker = function () {
+    if (this._scrollRaf || typeof requestAnimationFrame === 'undefined') return;
+    var self = this;
+    var tick = function () {
+      self._scrollRaf = requestAnimationFrame(tick);
+      if (self.isPlaying) return; // a reprodução já redesenha tudo
+      for (var id in self.elements) {
+        var el = self.elements[id];
+        if (el.scroll && el.node.style.display !== 'none') self.renderLayer(el, self.activeFrame);
+      }
+    };
+    this._scrollRaf = requestAnimationFrame(tick);
   };
 
   Composition.prototype.render = function (frame) {
@@ -471,7 +563,7 @@
   function Template(project, container) {
     this.project = project;
     this.data = {};
-    this.comp = new Composition(project, { container: container });
+    this.comp = new Composition(project, { container: container, scrollClock: 'live' });
     this.comp._kf = this;
     this._mw = { play: [], next: [], stop: [], update: [] };
     this.state = 'idle'; // idle | in | hold | out
@@ -503,6 +595,7 @@
       c.stopping = false;
       c.holding = false;
       self.state = 'in';
+      for (var id in c.elements) c.elements[id]._t0 = null; // a rolagem começa da borda
       c.goToAndPlay(0);
     }, []);
   };
@@ -607,7 +700,9 @@
     try {
       var q = new URLSearchParams(win.location.search);
       var init = {};
-      q.forEach(function (v, k) { if (k !== 'autoplay' && k !== 'fit' && k !== 'frame' && k !== 'hold') init[k] = v; });
+      q.forEach(function (v, k) { if (k !== 'autoplay' && k !== 'fit' && k !== 'frame' && k !== 'hold' && k !== 'scrollt') init[k] = v; });
+      if (q.get('scrollt') != null) self.comp.scrollOffset = Number(q.get('scrollt')) || 0;
+      if (q.get('frame') != null) self.comp.scrollClock = 'frame';
       if (Object.keys(init).length) self.update(init);
       if (q.get('autoplay') === '1') setTimeout(function () { self.play(); }, 50);
       else if (q.get('hold') === '1') self.show();
@@ -617,11 +712,35 @@
 
   /* ------------------------------------------------------------------ */
 
+  var SCROLL_MODES = { toLeft: 1, toRight: 1, toUp: 1, toDown: 1 };
+
+  /**
+   * Posições (px) das cópias do texto numa rolagem contínua.
+   * L = tamanho da caixa na direção da rolagem, size = tamanho do texto, gap = espaço entre
+   * repetições, s = distância já percorrida. O texto entra pela borda e repete sem cortes.
+   */
+  function scrollPositions(mode, L, size, gap, s) {
+    var P = size + Math.max(0, gap);
+    if (!(P > 0) || !isFinite(s)) return [];
+    var x = L - s;
+    if (x < 0) { x = ((x % P) + P) % P; if (x > 0) x -= P; }
+    var n = Math.ceil((L - x) / P) + 1;
+    var out = [];
+    for (var k = 0; k < n && k < 200; k++) {
+      var pos = x + k * P;
+      if (pos >= L) break;
+      out.push(mode === 'toLeft' || mode === 'toUp' ? pos : L - pos - size);
+    }
+    return out;
+  }
+
+  function perfNow() { return typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now(); }
+
   function num(v, d) { var n = typeof v === 'number' ? v : parseFloat(v); return isFinite(n) ? n : d; }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   return {
-    version: '0.2.0',
+    version: '0.5.0',
     EASES: EASES,
     cubicBezier: cubicBezier,
     parseColor: parseColor,
@@ -630,6 +749,8 @@
     layerStateAt: layerStateAt,
     isLayerActive: isLayerActive,
     parseTemplateData: parseTemplateData,
+    scrollPositions: scrollPositions,
+    SCROLL_MODES: SCROLL_MODES,
     Composition: Composition,
     Template: Template,
     TRANSFORM_KEYS: TRANSFORM_KEYS

@@ -54,11 +54,14 @@
     autoFit: { label: 'Encolher para caber', type: 'bool' },
     src: { label: 'Imagem', type: 'image' },
     fit: { label: 'Ajuste', type: 'select', options: ['contain', 'cover', 'fill'] },
-    clip: { label: 'Recortar conteúdo', type: 'bool' }
+    clip: { label: 'Recortar conteúdo', type: 'bool' },
+    scroll: { label: 'Rolagem', type: 'select', options: ['none', 'toLeft', 'toRight', 'toUp', 'toDown'] },
+    scrollSpeed: { label: 'Velocidade (px/s)', type: 'number', step: 10, min: 1 },
+    scrollGap: { label: 'Espaço entre repetições', type: 'number', step: 10, min: 0 }
   };
 
   var STATIC = {
-    text: ['fontFamily', 'fontWeight', 'italic', 'uppercase', 'align', 'valign', 'lineHeight', 'padding', 'autoFit'],
+    text: ['fontFamily', 'fontWeight', 'italic', 'uppercase', 'align', 'valign', 'lineHeight', 'padding', 'autoFit', 'scroll', 'scrollSpeed', 'scrollGap'],
     rect: ['clip'],
     ellipse: [],
     image: ['fit']

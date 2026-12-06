@@ -37,6 +37,8 @@ async def main():
         for ex in index:
             html = Path(tmp) / ex['file'].replace('.json', '.html')
             q = f"frame={ex['thumbFrame']}" if ex.get('thumbFrame') is not None else 'hold=1'
+            if ex.get('thumbScroll'):  # mostra a rolagem já a meio
+                q = f"frame=30&scrollt={ex['thumbScroll']}" 
             await pg.goto(html.as_uri() + '?' + q)
             await pg.add_style_tag(content=BACKDROP)
             await pg.wait_for_timeout(400)

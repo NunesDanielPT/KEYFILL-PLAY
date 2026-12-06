@@ -14,10 +14,11 @@ Criado por / Created by **Daniel Nunes** — [github.com/NunesDanielPT](https://
 
 Instala pelo **ShowKit** ou descarrega o `KEYFILL-PLAY-Setup-x.y.z.exe` da [última release](https://github.com/NunesDanielPT/KEYFILL-PLAY/releases/latest) (Windows 10/11, 64 bits).
 
-## O que já faz (0.4)
+## O que já faz (0.5)
 
 - **Camadas**: texto, retângulo, elipse e imagem (PNG, JPG, SVG, GIF, WebP embutidas no projeto)
 - **Animação** com keyframes em posição, tamanho, rotação, escala, opacidade, cores, desfoque, sombra, cantos, contorno, tamanho e espaçamento do texto
+- **Rolagem de texto** (rodapés e créditos): para a esquerda, direita, cima ou baixo, com velocidade e espaço entre repetições; continua a andar enquanto está no ar
 - **Curvas de easing**: linear, suave, in/out, expo, com ressalto, salto, ou bézier personalizada
 - **Timeline**: arrastar keyframes, mover e aparar camadas, ver as propriedades animadas da camada selecionada
 - **Marcadores**: Pausa (espera por Next), Outro (fim da entrada; o Stop toca a saída), Ciclo e Código (JavaScript num frame)

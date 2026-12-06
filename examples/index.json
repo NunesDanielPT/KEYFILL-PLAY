@@ -23,9 +23,9 @@
   {
     "file": "rodape-noticias.json",
     "title": "Rodapé que corre",
-    "desc": "Crawler com texto a correr em ciclo até ao Stop.",
+    "desc": "Texto a correr para a esquerda (opção Rolagem da caixa de texto) até ao Stop.",
     "category": "Notícias",
-    "thumbFrame": 330,
+    "thumbScroll": 6,
     "thumb": "thumbs/rodape-noticias.jpg"
   },
   {

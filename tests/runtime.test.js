@@ -88,3 +88,18 @@ test('middlewares: onUpdate por chave pode substituir o comportamento', () => {
   t.update({ _nome: 'ana', _cargo: 'x' });
   assert.deepEqual(seen, ['todos:_nome', 'ANA', 'todos:_cargo']);
 });
+
+test('rolagem: o texto entra pela borda e repete sem cortes', () => {
+  // caixa de 1000 px, texto de 300 px, 100 px entre repetições (período 400)
+  assert.deepEqual(R.scrollPositions('toLeft', 1000, 300, 100, 0), []);           // ainda fora, à direita
+  assert.deepEqual(R.scrollPositions('toLeft', 1000, 300, 100, 100), [900]);      // a entrar
+  const pos = R.scrollPositions('toLeft', 1000, 300, 100, 5000);
+  assert.ok(pos[0] <= 0 && pos[0] > -400);                                        // primeira cópia a sair à esquerda
+  assert.ok(pos[pos.length - 1] + 400 >= 1000);                                   // a caixa fica sempre cheia
+  for (let i = 1; i < pos.length; i++) assert.equal(pos[i] - pos[i - 1], 400);
+  // para a direita é o espelho
+  assert.deepEqual(R.scrollPositions('toRight', 1000, 300, 100, 100), [-200]);
+  assert.deepEqual(R.scrollPositions('toUp', 500, 200, 50, 50), [450]);
+  assert.deepEqual(R.scrollPositions('toDown', 500, 200, 50, 50), [-150]);
+  assert.deepEqual(R.scrollPositions('toLeft', 1000, 0, 0, 10), []);              // texto vazio
+});

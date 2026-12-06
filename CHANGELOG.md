@@ -1,5 +1,10 @@
 # KEYFILL PLAY — novidades
 
+## 0.5.0
+
+- **Rolagem de texto** nas caixas de texto (inspetor › Rolagem): para a esquerda, direita, cima ou baixo, com velocidade em px/s e espaço entre repetições. O texto entra pela borda, repete sem cortes e continua a andar enquanto está no ar (mesmo parado no Outro) até ao Stop — rodapés e créditos sem keyframes
+- O exemplo "Rodapé que corre" passa a usar a rolagem
+
 ## 0.4.2
 
 - Corrigido: na app instalada as imagens dos exemplos não apareciam na galeria (a caixa da miniatura ficava com altura zero)

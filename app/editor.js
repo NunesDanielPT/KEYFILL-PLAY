@@ -334,6 +334,9 @@
     if (l.type === 'text') {
       var tx = section(box, 'Texto');
       ['text', 'fontFamily', 'fontWeight', 'fontSize', 'color', 'letterSpacing', 'lineHeight', 'align', 'valign', 'padding', 'italic', 'uppercase', 'autoFit'].forEach(function (p) { propRow(tx, l, p); });
+      var sc = section(box, 'Rolagem (rodapé, créditos)');
+      ['scroll', 'scrollSpeed', 'scrollGap'].forEach(function (p) { propRow(sc, l, p); });
+      sc.appendChild(el('div', { class: 'hint', html: 'O texto corre dentro da caixa e repete sem cortes. No ar continua a andar mesmo parado no Outro, até ao Stop. Aqui no editor anda quando tocas a timeline; no <b>Testar</b> vês como fica no ar.<br>Para um rodapé: caixa larga e baixa, <b>para a esquerda</b>, 120–250 px/s. Para créditos: caixa alta, <b>para cima</b>.' }));
     }
     if (l.type === 'image') {
       var im = section(box, 'Imagem');
@@ -372,6 +375,11 @@
     var ctl, setVal;
 
     var apply = function (v, final) {
+      if (prop === 'scroll' && v !== 'none') {
+        if (l.props.scrollSpeed == null) l.props.scrollSpeed = 160;
+        if (l.props.scrollGap == null) l.props.scrollGap = 120;
+        if (final) setTimeout(renderInspector, 0);
+      }
       P.setProp(l, prop, S.frame, v);
       refreshLight();
       if (final) commit(); else updateDirty();
@@ -402,7 +410,8 @@
     } else if (meta.type === 'select' || meta.type === 'font') {
       var opts = meta.type === 'font' ? P.FONTS.slice() : meta.options;
       if (meta.type === 'font' && val && opts.indexOf(val) < 0) opts.unshift(val);
-      var labels = { left: 'esquerda', center: 'centro', right: 'direita', top: 'topo', bottom: 'base', contain: 'conter', cover: 'cobrir', fill: 'esticar' };
+      var labels = { left: 'esquerda', center: 'centro', right: 'direita', top: 'topo', bottom: 'base', contain: 'conter', cover: 'cobrir', fill: 'esticar',
+        none: 'Sem rolagem', toLeft: '← Para a esquerda', toRight: '→ Para a direita', toUp: '↑ Para cima', toDown: '↓ Para baixo' };
       var sel = el('select', {}, opts.map(function (o) { return el('option', { value: o, text: meta.type === 'font' ? o.split(',')[0] : (labels[o] || o) }); }));
       setVal = function (v) { sel.value = v == null ? opts[0] : String(v); };
       sel.addEventListener('change', function () { apply(sel.value, true); if (prop === 'fontFamily' || prop === 'fontWeight') refreshLight(); });

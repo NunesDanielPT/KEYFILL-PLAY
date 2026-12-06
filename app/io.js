@@ -235,7 +235,7 @@
         if (!thumb.matches(':hover')) return;
         var host = el('div', { class: 'thumb-host' });
         thumb.appendChild(host);
-        var c = new R.Composition(P.clone(p), { container: host, editor: true });
+        var c = new R.Composition(P.clone(p), { container: host, editor: true, scrollClock: 'live' });
         c.fitTo(thumb.clientWidth || 320, thumb.clientHeight || 180);
         c.stage.classList.add('solid');
         playing = { comp: c, host: host, thumb: thumb };

@@ -81,6 +81,18 @@ kf.onUpdate("_logo", (key, value, next) => {
 });
 ```
 
+## Rolagem de texto
+
+As caixas de texto têm as propriedades `scroll` (`none`, `toLeft`, `toRight`, `toUp`, `toDown`), `scrollSpeed` (px/s) e `scrollGap` (px entre repetições). Também se mudam por código:
+
+```js
+// Acelerar o rodapé quando chega texto novo
+kf.onUpdate("_texto", (key, value, next) => {
+  next();
+  this.findByKey(key).set("scrollSpeed", value.length > 200 ? 260 : 180);
+});
+```
+
 ## Dados aceites por `update`
 
 - JSON em texto: `{"_nome":"Ana","_cargo":"Jornalista"}`

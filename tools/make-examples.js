@@ -147,21 +147,22 @@ function news() {
 /* 4. Rodapé que corre (crawler)                                       */
 /* ------------------------------------------------------------------ */
 function crawler() {
-  const crawlStart = 30, crawlFrames = 870, loopAt = crawlStart + crawlFrames, outro = loopAt + 1;
+  const outro = 30;
   const p = project('rodape-noticias', outro + 26);
   const bar = rect(p, 'Barra', { x: 0, y: 990, width: 1920, height: 70, fill: 'rgba(10,10,18,0.92)' });
   fadeSlide(bar, 0, 16, outro, outro + 16, 0, 80);
+  // a rolagem é uma opção da caixa de texto: corre sozinha enquanto está no ar
   const txt = text(p, 'Texto', {
-    x: 1920, y: 990, width: 9000, height: 70, fontSize: 32, fontWeight: '600', autoFit: false,
+    x: 250, y: 990, width: 1670, height: 70, fontSize: 32, fontWeight: '600', autoFit: false,
+    scroll: 'toLeft', scrollSpeed: 200, scrollGap: 160,
     text: 'Bolsa de Lisboa fecha em alta de 1,2%   •   Chuva forte prevista para o norte a partir de amanhã   •   Seleção nacional convocada para o jogo de quinta-feira   •   Metro de Lisboa com circulação normal em todas as linhas'
   }, { key: '_texto', label: 'Texto do rodapé' });
-  k(txt, 'x', [[crawlStart, 1920, 'linear'], [loopAt, -4600]]);
-  k(txt, 'opacity', [[outro, 1, 'easeIn'], [outro + 12, 0]]);
+  fadeSlide(txt, 10, 20, outro, outro + 12, 0, 0);
   const lab = rect(p, 'Etiqueta', { x: 0, y: 990, width: 250, height: 70, fill: '#a066ff' });
   wipe(lab, 'x', 6, 20, outro + 4, outro + 18);
   const labT = text(p, 'Texto etiqueta', { x: 0, y: 990, width: 250, height: 70, text: 'DIRETO', fontSize: 32, fontWeight: '800', align: 'center', fontFamily: COND, letterSpacing: 2 }, { key: '_etiqueta', label: 'Etiqueta' });
   fadeSlide(labT, 12, 22, outro, outro + 8, 0, 0);
-  p.actions = [{ frame: loopAt, type: 'loop', to: crawlStart }, { frame: outro, type: 'outro' }];
+  p.actions = [{ frame: outro, type: 'outro' }];
   return finish(p);
 }
 
@@ -256,7 +257,7 @@ const EXAMPLES = [
   { file: 'lower-third.json', title: 'Lower third', desc: 'Nome e cargo com barra e fundo que abrem da esquerda.', category: 'Oráculos' },
   { file: 'lower-third-moderno.json', title: 'Lower third moderno', desc: 'Faixa branca com sigla, nome e cargo; entra por camadas.', category: 'Oráculos', make: lowerThird2 },
   { file: 'noticias-ultima-hora.json', title: 'Notícias · última hora', desc: 'Etiqueta, título, resumo e logótipo do canal.', category: 'Notícias', make: news },
-  { file: 'rodape-noticias.json', title: 'Rodapé que corre', desc: 'Crawler com texto a correr em ciclo até ao Stop.', category: 'Notícias', make: crawler, thumbFrame: 330 },
+  { file: 'rodape-noticias.json', title: 'Rodapé que corre', desc: 'Texto a correr para a esquerda (opção Rolagem da caixa de texto) até ao Stop.', category: 'Notícias', make: crawler, thumbScroll: 6 },
   { file: 'previsao-do-tempo.json', title: 'Previsão do tempo', desc: 'Três dias com ícone, máxima e mínima; cidade editável.', category: 'Meteorologia', make: weather },
   { file: 'marcador-desporto.json', title: 'Marcador desportivo', desc: 'Equipas, resultado, parte e tempo de jogo no canto.', category: 'Desporto', make: scorebug },
   { file: 'abertura-desporto.json', title: 'Abertura desportiva', desc: 'Ecrã inteiro com faixas, título e subtítulo.', category: 'Desporto', make: sportIntro },

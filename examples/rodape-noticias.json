@@ -5,7 +5,7 @@
   "width": 1920,
   "height": 1080,
   "fps": 50,
-  "duration": 927,
+  "duration": 56,
   "background": "transparent",
   "layers": [
     {
@@ -15,7 +15,7 @@
       "key": "_etiqueta",
       "label": "Etiqueta",
       "start": 0,
-      "end": 926,
+      "end": 55,
       "visible": true,
       "locked": false,
       "props": {
@@ -51,12 +51,12 @@
             "ease": "easeIn"
           },
           {
-            "frame": 901,
+            "frame": 30,
             "value": 1,
             "ease": "easeIn"
           },
           {
-            "frame": 909,
+            "frame": 38,
             "value": 0,
             "ease": "easeInOut"
           }
@@ -70,7 +70,7 @@
       "key": "",
       "label": "",
       "start": 0,
-      "end": 926,
+      "end": 55,
       "visible": true,
       "locked": false,
       "props": {
@@ -99,12 +99,12 @@
             "ease": "easeInExpo"
           },
           {
-            "frame": 905,
+            "frame": 34,
             "value": 1,
             "ease": "easeInExpo"
           },
           {
-            "frame": 919,
+            "frame": 48,
             "value": 0,
             "ease": "easeInOut"
           }
@@ -118,13 +118,13 @@
       "key": "_texto",
       "label": "Texto do rodapé",
       "start": 0,
-      "end": 926,
+      "end": 55,
       "visible": true,
       "locked": false,
       "props": {
-        "x": 1920,
+        "x": 250,
         "y": 990,
-        "width": 9000,
+        "width": 1670,
         "height": 70,
         "rotation": 0,
         "scaleX": 1,
@@ -139,29 +139,30 @@
         "valign": "center",
         "lineHeight": 1.1,
         "padding": 0,
-        "autoFit": false
+        "autoFit": false,
+        "scroll": "toLeft",
+        "scrollSpeed": 200,
+        "scrollGap": 160
       },
       "tracks": {
-        "x": [
-          {
-            "frame": 30,
-            "value": 1920,
-            "ease": "linear"
-          },
-          {
-            "frame": 900,
-            "value": -4600,
-            "ease": "easeInOut"
-          }
-        ],
         "opacity": [
           {
-            "frame": 901,
+            "frame": 10,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 20,
             "value": 1,
             "ease": "easeIn"
           },
           {
-            "frame": 913,
+            "frame": 30,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 42,
             "value": 0,
             "ease": "easeInOut"
           }
@@ -175,7 +176,7 @@
       "key": "",
       "label": "",
       "start": 0,
-      "end": 926,
+      "end": 55,
       "visible": true,
       "locked": false,
       "props": {
@@ -203,12 +204,12 @@
             "ease": "easeIn"
           },
           {
-            "frame": 901,
+            "frame": 30,
             "value": 1,
             "ease": "easeIn"
           },
           {
-            "frame": 917,
+            "frame": 46,
             "value": 0,
             "ease": "easeInOut"
           }
@@ -225,12 +226,12 @@
             "ease": "easeInExpo"
           },
           {
-            "frame": 901,
+            "frame": 30,
             "value": 990,
             "ease": "easeInExpo"
           },
           {
-            "frame": 917,
+            "frame": 46,
             "value": 1070,
             "ease": "easeInOut"
           }
@@ -240,12 +241,7 @@
   ],
   "actions": [
     {
-      "frame": 900,
-      "type": "loop",
-      "to": 30
-    },
-    {
-      "frame": 901,
+      "frame": 30,
       "type": "outro"
     }
   ],
