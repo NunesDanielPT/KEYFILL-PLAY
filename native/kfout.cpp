@@ -12,9 +12,10 @@
 // de execução — não é preciso o SDK para compilar. Estruturas iguais às do SDK NDI 5/6.
 // DeckLink: COM, a partir dos IDL do SDK 12 (pasta decklink-sdk), driver Desktop Video 12+.
 
-#define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <windows.h>
+#include <objbase.h>
+#include <oleauto.h>
 #include <io.h>
 #include <fcntl.h>
 #include <cstdio>
