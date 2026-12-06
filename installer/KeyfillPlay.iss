@@ -36,6 +36,13 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "assoc"; Description: "Associar ficheiros .kfp / Associate .kfp files"
 
+[InstallDelete]
+; Versões antigas (até 0.2.0) instalavam a app dentro de resources\app.asar. O Electron dá
+; prioridade a esse ficheiro, por isso tem de ser apagado ou a app continua a abrir a versão antiga.
+Type: files; Name: "{app}\resources\app.asar"
+Type: filesandordirs; Name: "{app}\resources\app.asar.unpacked"
+Type: filesandordirs; Name: "{app}\resources\app"
+
 [Files]
 Source: "..\release\win-unpacked\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 

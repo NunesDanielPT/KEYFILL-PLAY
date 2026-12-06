@@ -1,5 +1,9 @@
 # KEYFILL PLAY — novidades
 
+## 0.3.1
+
+- Corrigido: depois de atualizar a partir da 0.1 ou da 0.2.0, a app continuava a abrir a versão antiga (o instalador agora apaga os ficheiros da instalação anterior)
+
 ## 0.3.0
 
 - **Barra de menus** como no Photoshop: Ficheiro, Editar, Ver, Animação, Operar e Ajuda, com os atalhos ao lado de cada comando
