@@ -1,5 +1,9 @@
 # KEYFILL PLAY — novidades
 
+## 0.3.2
+
+- O tema escolhe-se só nas Definições (Ficheiro › Definições › Geral); saíram os quadrados de tema da barra de cima
+
 ## 0.3.1
 
 - Corrigido: depois de atualizar a partir da 0.1 ou da 0.2.0, a app continuava a abrir a versão antiga (o instalador agora apaga os ficheiros da instalação anterior)

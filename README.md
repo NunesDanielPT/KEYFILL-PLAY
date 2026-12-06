@@ -25,7 +25,7 @@ Instala pelo **ShowKit** ou descarrega o `KEYFILL-PLAY-Setup-x.y.z.exe` da [últ
 - **Testar**: janela com Play / Next / Stop / Update que corre exatamente o HTML exportado
 - **Exportar HTML**: ficheiro único, sem dependências, com definição de campos para CasparCG (GDD) e SPX embutida
 - Projetos `.kfp` (ZIP com `project.json` + imagens), desfazer/refazer, atalhos de teclado
-- Três temas de interface (escuro, médio e claro), como no Photoshop
+- Três temas de interface (escuro, médio e claro), como no Photoshop, nas Definições
 - **Importar** títulos do vMix GT Designer (`.gtzip`, `.gtxml`) e ficheiros do Photoshop (`.psd`)
 - **Exportar** para HTML (CasparCG, vMix, OBS), SPX Graphics, OGraf (EBU), PNG e JSON
 - **Modo Operar** com alinhamento, preview/programa e saídas para o ar: **HDMI**, **NDI** e **Blackmagic DeckLink**

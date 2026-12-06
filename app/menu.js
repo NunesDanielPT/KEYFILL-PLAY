@@ -58,9 +58,7 @@
       { label: 'Modo Criar', key: 'Ctrl+1', run: function () { O().setMode('create'); }, checked: inCreate },
       { label: 'Modo Operar', key: 'Ctrl+2', run: function () { O().setMode('operate'); }, checked: isOperate },
       '-',
-      { label: 'Tema escuro', run: function () { setTheme('dark'); }, checked: function () { return window.KeyfillTheme.get() === 'dark'; } },
-      { label: 'Tema médio', run: function () { setTheme('medium'); }, checked: function () { return window.KeyfillTheme.get() === 'medium'; } },
-      { label: 'Tema claro', run: function () { setTheme('light'); }, checked: function () { return window.KeyfillTheme.get() === 'light'; } },
+      { label: 'Tema…', run: function () { openSettings('general'); } },
       '-',
       { label: 'Aproximar timeline', key: 'Ctrl+roda', run: editorCmd('zoomIn'), enabled: inCreate },
       { label: 'Afastar timeline', run: editorCmd('zoomOut'), enabled: inCreate },
@@ -164,11 +162,6 @@
       if (r.priorityFailed) E().toast('O Windows não deixou mudar a prioridade de todos os processos (a prioridade Alta pode precisar de administrador).', true);
       return r.settings;
     }).catch(E().showError);
-  }
-
-  function setTheme(t) {
-    window.KeyfillTheme.set(t);
-    save({ general: { theme: t } });
   }
 
   function restartPrompt() {
