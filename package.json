@@ -49,6 +49,7 @@
         "from": "native/build/kfout.exe",
         "to": "kfout.exe"
       }
-    ]
+    ],
+    "asar": false
   }
 }
