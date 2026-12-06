@@ -106,5 +106,108 @@
     return String(name || 'grafismo').replace(/[^\p{L}\p{N} ._-]+/gu, '').trim().replace(/\s+/g, '-') || 'grafismo';
   }
 
-  return { buildTemplateHtml: buildTemplateHtml, buildGdd: buildGdd, buildSpx: buildSpx, safeFileName: safeFileName };
+  function stepCount(project) {
+    return (project.actions || []).filter(function (a) { return a.type === 'pause'; }).length + 1;
+  }
+
+  /** JSON Schema dos campos (usado pelo OGraf). */
+  function buildSchema(project) {
+    var props = {};
+    P.fieldsOf(project).forEach(function (f) {
+      props[f.key] = { type: 'string', title: f.label, default: f.default };
+      if (f.type === 'textarea') props[f.key]['gddType'] = 'multi-line';
+    });
+    return { type: 'object', properties: props };
+  }
+
+  /**
+   * Pacote OGraf (EBU): manifesto <id>.ograf.json + graphic.mjs (Web Component).
+   * @returns {Array<{name, data}>} ficheiros a escrever na pasta do grafismo
+   */
+  function buildOgraf(project, runtimeSource) {
+    if (!runtimeSource) throw new Error('Falta o runtime para exportar.');
+    var id = safeFileName(project.name).toLowerCase();
+    var manifest = {
+      $schema: 'https://ograf.ebu.io/v1/specification/json-schemas/graphics/schema.json',
+      id: id,
+      version: '1',
+      name: project.name,
+      description: 'Grafismo criado no KEYFILL PLAY (' + project.width + '×' + project.height + ', ' + project.fps + ' fps).',
+      author: { name: 'KEYFILL PLAY', url: 'https://github.com/NunesDanielPT/KEYFILL-PLAY' },
+      main: 'graphic.mjs',
+      supportsRealTime: true,
+      supportsNonRealTime: false,
+      stepCount: stepCount(project),
+      schema: buildSchema(project)
+    };
+    var mjs = [
+      '// Grafismo exportado pelo KEYFILL PLAY no formato EBU OGraf v1.',
+      '// O runtime do KEYFILL PLAY vai embutido; não precisa de mais ficheiros.',
+      runtimeSource,
+      'const PROJECT = ' + JSON.stringify(P.clone(project)) + ';',
+      'const STEPS = ' + manifest.stepCount + ';',
+      'const R = window.KeyfillRuntime;',
+      '',
+      'export default class KeyfillGraphic extends HTMLElement {',
+      '  async load(params) {',
+      '    this.style.cssText = "position:absolute;inset:0;display:block;overflow:hidden";',
+      '    const root = document.createElement("div");',
+      '    root.style.cssText = "position:absolute;inset:0";',
+      '    this.appendChild(root);',
+      '    this._tpl = new R.Template(JSON.parse(JSON.stringify(PROJECT)), root);',
+      '    const fit = () => this._tpl.comp.fitTo(this.clientWidth || PROJECT.width, this.clientHeight || PROJECT.height);',
+      '    fit();',
+      '    if (typeof ResizeObserver !== "undefined") { this._ro = new ResizeObserver(fit); this._ro.observe(this); }',
+      '    this._tpl.comp.seek(0);',
+      '    this._tpl.comp.stage.style.visibility = "hidden";',
+      '    this._tpl.onPlay((next) => { this._tpl.comp.stage.style.visibility = ""; next(); });',
+      '    if (PROJECT.script) this._tpl._runCode(PROJECT.script, this._tpl.comp);',
+      '    if (params && params.data) this._tpl.update(params.data);',
+      '    this._step = undefined;',
+      '    return { statusCode: 200 };',
+      '  }',
+      '  async dispose() {',
+      '    if (this._ro) this._ro.disconnect();',
+      '    if (this._tpl) this._tpl.comp.pause();',
+      '    this.innerHTML = "";',
+      '    return { statusCode: 200 };',
+      '  }',
+      '  async updateAction(params) {',
+      '    this._tpl.update((params && params.data) || {});',
+      '    return { statusCode: 200 };',
+      '  }',
+      '  async playAction(params) {',
+      '    params = params || {};',
+      '    const cur = this._step === undefined ? -1 : this._step;',
+      '    const target = params.goto !== undefined && params.goto >= 0 ? params.goto : cur + (params.delta === undefined ? 1 : params.delta);',
+      '    if (target >= STEPS) { await this.stopAction(params); return { statusCode: 200, currentStep: undefined }; }',
+      '    if (this._step === undefined) {',
+      '      if (params.skipAnimation) this._tpl.show(); else this._tpl.play();',
+      '    } else if (target > this._step) {',
+      '      this._tpl.next();',
+      '    }',
+      '    this._step = Math.max(0, target);',
+      '    return { statusCode: 200, currentStep: this._step };',
+      '  }',
+      '  async stopAction(params) {',
+      '    if (params && params.skipAnimation) this._tpl.clear(); else this._tpl.stop();',
+      '    this._step = undefined;',
+      '    return { statusCode: 200 };',
+      '  }',
+      '  async customAction() {',
+      '    return { statusCode: 404, statusMessage: "Este grafismo não tem ações personalizadas." };',
+      '  }',
+      '}',
+      ''
+    ].join('\n');
+    return [
+      { name: id + '.ograf.json', data: JSON.stringify(manifest, null, 2) },
+      { name: 'graphic.mjs', data: mjs }
+    ];
+  }
+
+  return {
+    buildTemplateHtml: buildTemplateHtml, buildGdd: buildGdd, buildSpx: buildSpx, buildOgraf: buildOgraf,
+    buildSchema: buildSchema, stepCount: stepCount, safeFileName: safeFileName
+  };
 });

@@ -1,5 +1,14 @@
 # KEYFILL PLAY — novidades
 
+## 0.2.0
+
+- **Modo Operar**, separado do Criar: alinhamento de grafismos (cada item com os seus valores e a sua camada), monitores de Preview e Programa, botões TAKE / NEXT / STOP / UPDATE / LIMPAR com atalhos (F1–F4, Enter, Espaço, Shift+Esc), vários grafismos no ar em camadas diferentes, alinhamentos .kfr
+- **Saídas para o ar**: ecrã/HDMI em ecrã inteiro (fill, key ou fill + key em dois ecrãs), **NDI** com alfa e **Blackmagic DeckLink** (fill + key externo, key interno ou programa). Uma saída ligada a meio apanha o que já está no ar. Botão Identificar
+- **Importar GT Title do vMix** (.gtzip / .gtxml): camadas, textos, imagens, formas, gradientes e animações de entrada e saída convertidas em keyframes; as camadas com nome passam a campos
+- **Importar PSD**: cada layer visível vira camada; os textos ficam editáveis e passam a campos
+- **Exportar** com mais destinos: HTML (CasparCG, vMix, OBS), pasta SPX Graphics com servidor/canal/camada, pacote **OGraf** (EBU), PNG do frame atual com transparência e projeto em JSON
+- Corrigido: o "encolher para caber" não encolhia textos alinhados à direita
+
 ## 0.1.1
 
 - Três temas de interface, como no Photoshop: escuro (quase preto), médio e claro. Escolhe nos quadrados ao lado de desfazer/refazer; a escolha fica guardada

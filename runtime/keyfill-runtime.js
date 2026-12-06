@@ -307,12 +307,18 @@
         var key = el._text + '|' + size + '|' + w + '|' + h + '|' + c.style.fontFamily + '|' + c.style.fontWeight;
         if (el._fit && el._fit.key === key) size = el._fit.size;
         else {
+          // medir com o texto encostado ao início: o que transborda para a esquerda/cima não conta no scroll
+          var jc = c.style.justifyContent, ai = c.style.alignItems;
+          c.style.justifyContent = 'flex-start';
+          c.style.alignItems = 'flex-start';
           c.style.fontSize = size + 'px';
           var guard = 0;
           while (size > 6 && (c.scrollWidth > c.clientWidth + 1 || c.scrollHeight > c.clientHeight + 1) && guard++ < 200) {
             size -= 1;
             c.style.fontSize = size + 'px';
           }
+          c.style.justifyContent = jc;
+          c.style.alignItems = ai;
           el._fit = { key: key, size: size };
         }
       }
@@ -528,6 +534,35 @@
     }, []);
   };
 
+  /** Frame onde o grafismo fica parado no ar (Outro, ou a primeira Pausa, ou o último frame). */
+  Composition.prototype.holdFrame = function () {
+    var out = this.outroFrame();
+    if (out != null) return out;
+    var p = this.markers().filter(function (a) { return a.type === 'pause'; })[0];
+    return p ? p.frame : this.duration - 1;
+  };
+
+  /** Põe o grafismo já no ar, sem animar a entrada (usado ao ligar uma saída a meio). */
+  Template.prototype.show = function () {
+    var c = this.comp;
+    c.stopping = false;
+    c.pause();
+    c.seek(c.holdFrame());
+    c.holding = true;
+    this.state = 'in';
+    if (c.stage) c.stage.style.visibility = '';
+  };
+
+  /** Tira o grafismo do ar sem animar. */
+  Template.prototype.clear = function () {
+    var c = this.comp;
+    c.pause();
+    c.holding = false;
+    c.stopping = false;
+    this.state = 'idle';
+    if (c.stage) c.stage.style.visibility = 'hidden';
+  };
+
   Template.prototype.update = function (raw) {
     var data = parseTemplateData(raw);
     var self = this, c = this.comp;
@@ -564,16 +599,19 @@
     win.next = function () { self.next(); };
     win.stop = function () { self.stop(); };
     win.update = function (d) { self.update(d); };
-    win.remove = function () { self.comp.pause(); };
+    win.remove = function () { self.clear(); };
+    win.show = function () { self.show(); };
     // SPX Graphics
     win.runTemplateUpdate = function () { };
     // OBS / browser: ?autoplay=1&_nome=Daniel
     try {
       var q = new URLSearchParams(win.location.search);
       var init = {};
-      q.forEach(function (v, k) { if (k !== 'autoplay' && k !== 'fit') init[k] = v; });
+      q.forEach(function (v, k) { if (k !== 'autoplay' && k !== 'fit' && k !== 'frame' && k !== 'hold') init[k] = v; });
       if (Object.keys(init).length) self.update(init);
       if (q.get('autoplay') === '1') setTimeout(function () { self.play(); }, 50);
+      else if (q.get('hold') === '1') self.show();
+      else if (q.get('frame') != null) { self.comp.stage.style.visibility = ''; self.comp.seek(Number(q.get('frame')) || 0); }
     } catch (e) { /* sem location */ }
   };
 
@@ -583,7 +621,7 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
   return {
-    version: '0.1.0',
+    version: '0.2.0',
     EASES: EASES,
     cubicBezier: cubicBezier,
     parseColor: parseColor,

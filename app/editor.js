@@ -1011,11 +1011,8 @@
     zoomIn: function () { S.zoom = Math.min(40, S.zoom * 1.4); renderTimeline(); },
     zoomOut: function () { S.zoom = Math.max(1, S.zoom / 1.4); renderTimeline(); },
     preview: function () { openPreview(); },
-    export: function () {
-      stopPlayback();
-      if (!P.fieldsOf(S.project).length && !window.confirm('Nenhuma camada tem chave, por isso o operador não vai poder mudar textos. Exportar assim?')) return;
-      api.exportHtml(S.project).then(function (r) { if (r) toast('Template exportado: ' + r.path); }).catch(showError);
-    }
+    export: function () { stopPlayback(); window.KeyfillIO.openExport(); },
+    import: function () { stopPlayback(); window.KeyfillIO.openImport(); }
   };
 
   function moveLayer(dir) {
@@ -1114,10 +1111,13 @@
       var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
       var ctrl = e.ctrlKey || e.metaKey;
       var k = e.key.toLowerCase();
+      if (document.body.classList.contains('mode-operate') && !(ctrl && (k === 's' || k === 'o'))) return;
       if (ctrl && k === 's') { e.preventDefault(); return e.shiftKey ? cmd.saveAs() : cmd.save(); }
       if (ctrl && k === 'o') { e.preventDefault(); return cmd.open(); }
       if (ctrl && k === 'n') { e.preventDefault(); return cmd.new(); }
+      if (document.body.classList.contains('mode-operate')) return; // a operação tem os seus atalhos
       if (ctrl && k === 'e') { e.preventDefault(); return cmd.export(); }
+      if (ctrl && k === 'i') { e.preventDefault(); return cmd.import(); }
       if (e.key === 'F5') { e.preventDefault(); return cmd.preview(); }
       if (typing) return;
       if (ctrl && k === 'z') { e.preventDefault(); return e.shiftKey ? cmd.redo() : cmd.undo(); }
@@ -1217,6 +1217,19 @@
     });
     window.__keyfill = S; // para depuração
   }
+
+  /** API usada pelos outros módulos (importar/exportar, operação). */
+  window.KeyfillEditor = {
+    getProject: function () { return S.project; },
+    getFrame: function () { return S.frame; },
+    loadProject: function (p) { if (!confirmDiscard()) return false; setProject(p, null); S.saved = ''; updateDirty(); return true; },
+    runtime: ensureRuntime,
+    toast: toast,
+    showError: showError,
+    stop: stopPlayback,
+    refit: function () { if (S.project) { fit(); renderTimeline(); } },
+    el: el
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

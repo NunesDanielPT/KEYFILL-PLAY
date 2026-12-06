@@ -66,6 +66,27 @@
     setTitle: function (t) { document.title = t; },
     closeNow: function () {},
     onOpenFile: function () {},
-    onSaveAndClose: function () {}
+    onSaveAndClose: function () {},
+    exportFiles: function () { return Promise.reject(new Error('Só na app instalada.')); },
+    exportPng: function () { return Promise.reject(new Error('Só na app instalada.')); },
+    rundown: {
+      load: function () { try { return Promise.resolve(JSON.parse(localStorage.getItem('keyfill.rundown') || 'null')); } catch (e) { return Promise.resolve(null); } },
+      save: function (d) { try { localStorage.setItem('keyfill.rundown', JSON.stringify(d)); } catch (e) { /* cheio */ } return Promise.resolve(true); },
+      exportFile: function () { return Promise.resolve(null); },
+      importFile: function () { return Promise.resolve(null); },
+      addProjects: function () { return Promise.resolve([]); }
+    },
+    out: {
+      list: function () { return Promise.resolve([]); },
+      set: function (l) { return Promise.resolve(l); },
+      displays: function () { return Promise.resolve([]); },
+      devices: function () { return Promise.resolve({ helper: false, ndi: false, decklink: null }); },
+      modes: function () { return Promise.resolve({}); },
+      start: function () { return Promise.reject(new Error('Só na app instalada.')); },
+      stop: function () { return Promise.resolve([]); },
+      identify: function () { return Promise.resolve(); },
+      onStatus: function () {}
+    },
+    playout: function () {}
   };
 })();

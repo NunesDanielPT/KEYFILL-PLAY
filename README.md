@@ -14,7 +14,7 @@ Criado por / Created by **Daniel Nunes** — [github.com/NunesDanielPT](https://
 
 Instala pelo **ShowKit** ou descarrega o `KEYFILL-PLAY-Setup-x.y.z.exe` da [última release](https://github.com/NunesDanielPT/KEYFILL-PLAY/releases/latest) (Windows 10/11, 64 bits).
 
-## O que já faz (0.1.1)
+## O que já faz (0.2)
 
 - **Camadas**: texto, retângulo, elipse e imagem (PNG, JPG, SVG, GIF, WebP embutidas no projeto)
 - **Animação** com keyframes em posição, tamanho, rotação, escala, opacidade, cores, desfoque, sombra, cantos, contorno, tamanho e espaçamento do texto
@@ -26,6 +26,31 @@ Instala pelo **ShowKit** ou descarrega o `KEYFILL-PLAY-Setup-x.y.z.exe` da [últ
 - **Exportar HTML**: ficheiro único, sem dependências, com definição de campos para CasparCG (GDD) e SPX embutida
 - Projetos `.kfp` (ZIP com `project.json` + imagens), desfazer/refazer, atalhos de teclado
 - Três temas de interface (escuro, médio e claro), como no Photoshop
+- **Importar** títulos do vMix GT Designer (`.gtzip`, `.gtxml`) e ficheiros do Photoshop (`.psd`)
+- **Exportar** para HTML (CasparCG, vMix, OBS), SPX Graphics, OGraf (EBU), PNG e JSON
+- **Modo Operar** com alinhamento, preview/programa e saídas para o ar: **HDMI**, **NDI** e **Blackmagic DeckLink**
+
+## Operar (pôr no ar)
+
+Carrega em **OPERAR** no topo.
+
+1. **+ Projeto atual** junta o grafismo aberto no Criar; **+ Ficheiros** junta vários `.kfp`. **Duplicar** cria outro item do mesmo grafismo (ex.: um oráculo por orador) e editas os campos à direita.
+2. **TAKE** (F1 / Enter / duplo clique) põe o item no ar; **NEXT** (F2 / Espaço) avança uma Pausa; **STOP** (F3) tira com a animação de saída; **UPDATE** (F4) manda os campos editados para o que está no ar; **LIMPAR** (Shift+Esc) tira tudo de imediato.
+3. Cada item tem uma **camada** (1 a 8). Itens em camadas diferentes ficam no ar ao mesmo tempo; na mesma camada o TAKE troca um pelo outro.
+4. Em **Saídas** adicionas onde o programa aparece:
+
+| Saída | Como liga | Precisa de |
+|---|---|---|
+| **Ecrã / HDMI** | Janela em ecrã inteiro num monitor: *fill* (grafismo sobre preto), *key* (alfa em branco sobre preto) ou *fill + key* em dois monitores. Liga à mesa (ex.: ATEM) e usa luma key. | Um segundo ecrã |
+| **NDI** | Fonte NDI na rede, com alfa, em 720p, 1080p ou 4K. | [NDI Runtime ou NDI Tools](https://ndi.video) |
+| **Blackmagic DeckLink** | Fill + key externo (duas saídas SDI), key interno da placa, ou programa sobre preto, nos formatos 720p/1080i/1080p/4K. Na mesa liga **Pre Multiplied Key**. | Driver Blackmagic Desktop Video 12 ou mais recente |
+
+O alinhamento grava-se sozinho; **Guardar…** e **Abrir…** usam ficheiros `.kfr`.
+
+## Importar
+
+- **GT Title do vMix** (`.gtzip`, `.gtxml`): camadas aninhadas, textos, imagens, retângulos e elipses (cor, gradiente, contorno), opacidade, rotação e as animações dos storyboards *TransitionIn* e *TransitionOut* (Fade, Fly, Bounce, Scroll, Reveal, Expand, Zoom, ZoomFade, Rotate), convertidas em keyframes. Camadas com nome próprio (ex.: `NOME`) passam a campos. Os *wipes* ficam aproximados com escala a partir da borda; storyboards de dados/páginas, máscaras e sombras não entram (ficam no relatório).
+- **Photoshop** (`.psd`): cada layer visível vira camada; os textos ficam editáveis (letra, tamanho, cor, alinhamento) e passam a campos. Uma imagem com nome começado por `_` (ex.: `_logo`) também fica campo. Entrada em cascata e saída em fade, para ajustares depois.
 
 ## Usar o template exportado
 
@@ -35,6 +60,7 @@ Instala pelo **ShowKit** ou descarrega o `KEYFILL-PLAY-Setup-x.y.z.exe` da [últ
 | **SPX Graphics** | Copia para `ASSETS/templates/<projeto>/`. O SPX lê os campos do próprio ficheiro. |
 | **vMix** | Input **Web Browser** com o caminho do ficheiro e `?autoplay=1&_nome=Ana`. |
 | **OBS** | **Browser source** (ficheiro local), 1920×1080, com `?autoplay=1&_nome=Ana`. |
+| **OGraf** | Exporta como **OGraf (EBU)**: pasta com `<nome>.ograf.json` e `graphic.mjs`, para sistemas compatíveis (SPX, OGraf Devtool…). |
 
 O template expõe as funções globais `play()`, `next()`, `stop()` e `update(dados)`. `update` aceita JSON (`{"_nome":"Ana"}`), um objeto ou o XML do CasparCG.
 
@@ -75,9 +101,9 @@ Referência completa em [docs/API.md](docs/API.md).
 
 1. ~~Runtime, formato de projeto e export HTML~~ (0.1)
 2. ~~Editor base: canvas, inspetor, timeline~~ (0.1)
-3. Editor de código com autocomplete, export OGraf, Google Fonts embebidas, Lottie, máscaras, caminhos (Pen)
-4. **Playout interno** com saída **NDI com alfa** e **DeckLink fill + key**, API HTTP/OSC para o Companion, biblioteca partilhada com o BROADSport
-5. Importar GTZIP do vMix e PSD, export para vídeo com alfa, dados ao vivo (JSON/CSV/Google Sheets)
+3. ~~Playout com HDMI, NDI e DeckLink; importar GT Title e PSD; export OGraf/SPX/PNG~~ (0.2)
+4. API HTTP/OSC para o Companion, biblioteca partilhada com o BROADSport
+5. Editor de código com autocomplete, Google Fonts embebidas, Lottie, máscaras, caminhos (Pen), export para vídeo com alfa, dados ao vivo (JSON/CSV/Google Sheets)
 
 ## Desenvolvimento
 
@@ -97,7 +123,12 @@ runtime/keyfill-runtime.js   motor de animação (vai dentro de cada template)
 src/core/project.js          modelo do projeto, keyframes, campos
 src/core/exporter.js         gera o HTML do template (+ GDD e SPX)
 src/core/kfp.js              ficheiros .kfp
+src/importers/               GT Title (vMix) e PSD
+electron/outputs.js          saídas: ecrã/HDMI, NDI, DeckLink
+native/kfout.cpp             programa que envia os frames para NDI e DeckLink
 electron/                    processo principal e preload
+app/operate.js               modo Operar
+app/playout.*                página do programa (o que vai para o ar)
 app/                         interface do editor
 installer/KeyfillPlay.iss    instalador (Inno Setup)
 ```

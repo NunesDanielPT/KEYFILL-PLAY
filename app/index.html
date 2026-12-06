@@ -10,14 +10,19 @@
 <body>
   <header class="topbar">
     <div class="brand"><img src="../assets/icon.png" alt=""><span>KEYFILL</span><b>PLAY</b></div>
-    <div class="tb-group">
+    <div class="modes">
+      <button data-mode="create" class="on" title="Desenhar e animar grafismos">CRIAR</button>
+      <button data-mode="operate" title="Pôr grafismos no ar (HDMI, NDI, DeckLink)">OPERAR</button>
+    </div>
+    <div class="tb-group create-only">
       <button data-cmd="new" title="Novo projeto (Ctrl+N)">Novo</button>
       <button data-cmd="open" title="Abrir projeto (Ctrl+O)">Abrir</button>
       <button data-cmd="save" title="Guardar (Ctrl+S)">Guardar</button>
       <button data-cmd="saveAs" title="Guardar como (Ctrl+Shift+S)">Guardar como</button>
       <button data-cmd="example" title="Abrir o exemplo de lower third">Exemplo</button>
+      <button data-cmd="import" title="Importar GT Title do vMix ou PSD (Ctrl+I)">Importar</button>
     </div>
-    <div class="tb-group tools">
+    <div class="tb-group tools create-only">
       <button data-cmd="addText" title="Texto (T)"><i class="ic ic-text"></i>Texto</button>
       <button data-cmd="addRect" title="Retângulo (R)"><i class="ic ic-rect"></i>Retângulo</button>
       <button data-cmd="addEllipse" title="Elipse (E)"><i class="ic ic-ellipse"></i>Elipse</button>
@@ -29,13 +34,13 @@
       <button class="t-medium" data-theme-set="medium" title="Tema médio"></button>
       <button class="t-light" data-theme-set="light" title="Tema claro"></button>
     </div>
-    <div class="tb-group">
+    <div class="tb-group create-only">
       <button data-cmd="undo" title="Desfazer (Ctrl+Z)">↶</button>
       <button data-cmd="redo" title="Refazer (Ctrl+Y)">↷</button>
     </div>
-    <div class="tb-group">
+    <div class="tb-group create-only">
       <button class="accent-outline" data-cmd="preview" title="Testar como no playout (F5)">Testar</button>
-      <button class="accent" data-cmd="export" title="Exportar template HTML (Ctrl+E)">Exportar HTML</button>
+      <button class="accent" data-cmd="export" title="Exportar para CasparCG, vMix, OBS, SPX, OGraf ou PNG (Ctrl+E)">Exportar</button>
     </div>
   </header>
 
@@ -101,14 +106,62 @@
     </div>
   </section>
 
+  <section id="operate" class="operate">
+    <aside class="panel op-rundown">
+      <div class="panel-head"><span>Alinhamento</span>
+        <span class="tb-group"><button class="mini" data-op="addCurrent" title="Junta o grafismo que está aberto no modo Criar">+ Projeto atual</button><button class="mini" data-op="addFiles" title="Junta ficheiros .kfp">+ Ficheiros</button></span>
+      </div>
+      <ul id="op-items" class="op-items"></ul>
+      <div class="panel-foot">
+        <button class="mini" data-op="up" title="Subir">▲</button>
+        <button class="mini" data-op="down" title="Descer">▼</button>
+        <button class="mini" data-op="duplicate" title="Duplicar (ex.: mais um oráculo com outro nome)">Duplicar</button>
+        <button class="mini" data-op="edit" title="Abrir este grafismo no modo Criar">Editar</button>
+        <button class="mini danger" data-op="remove" title="Apagar (Delete)">Apagar</button>
+      </div>
+      <div class="panel-foot">
+        <button class="mini" data-op="openFile" title="Abrir alinhamento .kfr">Abrir…</button>
+        <button class="mini" data-op="saveFile" title="Guardar alinhamento .kfr">Guardar…</button>
+        <span style="flex:1"></span>
+        <button class="mini on" id="op-advance" data-op="toggleAdvance" title="Depois do TAKE, seleciona o item seguinte">Avançar após TAKE</button>
+      </div>
+    </aside>
+    <div class="op-center">
+      <div class="op-monitors">
+        <div class="mon"><div class="mon-label">PREVIEW <span>item selecionado</span></div><div class="mon-screen"><div class="bg checker"></div><iframe id="pvw" title="Preview"></iframe></div></div>
+        <div class="mon pgm"><div class="mon-label">PROGRAMA <span>o que está no ar</span></div><div class="mon-screen"><div class="bg checker"></div><iframe id="pgm" title="Programa"></iframe></div></div>
+      </div>
+      <div class="op-buttons">
+        <button class="op-take" data-op="take" title="Põe o item selecionado no ar (F1, Enter, duplo clique)">TAKE<small>F1 · Enter</small></button>
+        <button data-op="next" title="Passo seguinte (F2, Espaço)">NEXT<small>F2 · Espaço</small></button>
+        <button class="op-stop" data-op="stop" title="Tira do ar com a animação de saída (F3)">STOP<small>F3</small></button>
+        <button data-op="update" title="Manda os campos editados para o item que está no ar (F4)">UPDATE<small>F4</small></button>
+        <button class="op-clear" data-op="clearAll" title="Tira tudo do ar de imediato (Shift+Esc)">LIMPAR<small>Shift+Esc</small></button>
+      </div>
+      <div id="op-onair" class="op-onair"></div>
+    </div>
+    <aside class="panel op-side">
+      <div class="panel-head"><span>Campos do item</span></div>
+      <div id="op-item" class="inspector op-item"></div>
+      <div class="panel-head"><span>Saídas</span></div>
+      <div id="op-outputs" class="op-outputs"></div>
+    </aside>
+  </section>
+
   <div id="modal" class="modal hidden"></div>
   <div id="toast" class="toast hidden"></div>
   <input id="file-input" type="file" class="hidden">
 
   <script src="../runtime/keyfill-runtime.js"></script>
+  <script src="../node_modules/fflate/umd/index.js"></script>
+  <script src="../node_modules/ag-psd/dist/bundle.js"></script>
   <script src="../src/core/project.js"></script>
   <script src="../src/core/exporter.js"></script>
+  <script src="../src/importers/gt.js"></script>
+  <script src="../src/importers/psd.js"></script>
   <script src="browser-shim.js"></script>
   <script src="editor.js"></script>
+  <script src="io.js"></script>
+  <script src="operate.js"></script>
 </body>
 </html>

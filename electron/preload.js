@@ -16,5 +16,27 @@ contextBridge.exposeInMainWorld('keyfill', {
   setTitle: (t) => ipcRenderer.send('app:title', t),
   closeNow: () => ipcRenderer.send('app:close-now'),
   onOpenFile: (fn) => ipcRenderer.on('app:open-file', (_e, f) => fn(f)),
-  onSaveAndClose: (fn) => ipcRenderer.on('app:save-and-close', () => fn())
+  onSaveAndClose: (fn) => ipcRenderer.on('app:save-and-close', () => fn()),
+  pickFile: (title, filters) => ipcRenderer.invoke('file:pick', { title, filters }),
+  exportFiles: (kind, suggested, files, filters) => ipcRenderer.invoke('export:files', { kind, suggested, files, filters }),
+  exportPng: (html, frame, width, height, suggested) => ipcRenderer.invoke('export:png', { html, frame, width, height, suggested }),
+  rundown: {
+    load: () => ipcRenderer.invoke('rundown:load'),
+    save: (d) => ipcRenderer.invoke('rundown:save', d),
+    exportFile: (d) => ipcRenderer.invoke('rundown:export', d),
+    importFile: () => ipcRenderer.invoke('rundown:import'),
+    addProjects: () => ipcRenderer.invoke('rundown:add-project')
+  },
+  out: {
+    list: () => ipcRenderer.invoke('out:list'),
+    set: (l) => ipcRenderer.invoke('out:set', l),
+    displays: () => ipcRenderer.invoke('out:displays'),
+    devices: () => ipcRenderer.invoke('out:devices'),
+    modes: () => ipcRenderer.invoke('out:modes'),
+    start: (id) => ipcRenderer.invoke('out:start', id),
+    stop: (id) => ipcRenderer.invoke('out:stop', id),
+    identify: (on) => ipcRenderer.invoke('out:identify', on),
+    onStatus: (fn) => ipcRenderer.on('out:status', (_e, s) => fn(s))
+  },
+  playout: (c) => ipcRenderer.send('playout:cmd', c)
 });

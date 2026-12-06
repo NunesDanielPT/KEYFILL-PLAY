@@ -1,8 +1,8 @@
 {
   "name": "keyfill-play",
   "productName": "KEYFILL PLAY",
-  "version": "0.1.1",
-  "description": "Editor e playout de grafismo HTML para TV e eventos (CasparCG, SPX, vMix, OBS).",
+  "version": "0.2.0",
+  "description": "Editor e playout de grafismo HTML para TV e eventos: CasparCG, SPX, OGraf, vMix, OBS, HDMI, NDI e DeckLink.",
   "author": "Daniel Nunes",
   "license": "UNLICENSED",
   "private": true,
@@ -10,13 +10,15 @@
   "homepage": "https://github.com/NunesDanielPT/KEYFILL-PLAY",
   "scripts": {
     "start": "electron .",
-    "test": "node --test tests/core.test.js tests/runtime.test.js",
+    "test": "node --test tests/core.test.js tests/runtime.test.js tests/import.test.js",
     "pack": "electron-builder --win --x64 --dir"
   },
   "dependencies": {
+    "ag-psd": "^34.2.4",
     "fflate": "^0.8.2"
   },
   "devDependencies": {
+    "@xmldom/xmldom": "^0.9.12",
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8"
   },
@@ -24,7 +26,9 @@
     "appId": "pt.nunesdaniel.keyfillplay",
     "productName": "KEYFILL PLAY",
     "executableName": "KeyfillPlay",
-    "directories": { "output": "release" },
+    "directories": {
+      "output": "release"
+    },
     "files": [
       "electron/**",
       "app/**",
@@ -36,7 +40,15 @@
     ],
     "win": {
       "icon": "assets/icon.ico",
-      "target": ["dir"]
-    }
+      "target": [
+        "dir"
+      ]
+    },
+    "extraResources": [
+      {
+        "from": "native/build/kfout.exe",
+        "to": "kfout.exe"
+      }
+    ]
   }
 }
