@@ -179,7 +179,12 @@
   /** Campos editáveis pelo operador = camadas com chave. */
   function fieldsOf(project) {
     var out = [];
-    (project.layers || []).forEach(function (l) {
+    // pela ordem de leitura no ecrã: de cima para baixo, da esquerda para a direita
+    var layers = (project.layers || []).slice().sort(function (a, b) {
+      var ay = Math.round(((a.props && a.props.y) || 0) / 20), by = Math.round(((b.props && b.props.y) || 0) / 20);
+      return ay - by || (((a.props && a.props.x) || 0) - ((b.props && b.props.x) || 0));
+    });
+    layers.forEach(function (l) {
       if (!l.key) return;
       if (out.some(function (f) { return f.key === l.key; })) return;
       out.push({

@@ -36,9 +36,10 @@
     isDesktop: false,
     info: function () { return Promise.resolve({ version: 'browser', openFile: null }); },
     runtime: function () { return fetch('../runtime/keyfill-runtime.js').then(function (r) { return r.text(); }); },
-    example: function () {
-      return fetch('../examples/lower-third.json').then(function (r) { return r.json(); }).then(KeyfillProject.normalize);
+    example: function (file) {
+      return fetch('../examples/' + (file || 'lower-third.json')).then(function (r) { return r.json(); }).then(KeyfillProject.normalize);
     },
+    examples: function () { return fetch('../examples/index.json').then(function (r) { return r.json(); }); },
     open: function () {
       return pickFile('.json', false).then(function (f) {
         if (!f) return null;

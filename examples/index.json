@@ -1,0 +1,52 @@
+[
+  {
+    "file": "lower-third.json",
+    "title": "Lower third",
+    "desc": "Nome e cargo com barra e fundo que abrem da esquerda.",
+    "category": "Oráculos"
+  },
+  {
+    "file": "lower-third-moderno.json",
+    "title": "Lower third moderno",
+    "desc": "Faixa branca com sigla, nome e cargo; entra por camadas.",
+    "category": "Oráculos"
+  },
+  {
+    "file": "noticias-ultima-hora.json",
+    "title": "Notícias · última hora",
+    "desc": "Etiqueta, título, resumo e logótipo do canal.",
+    "category": "Notícias"
+  },
+  {
+    "file": "rodape-noticias.json",
+    "title": "Rodapé que corre",
+    "desc": "Crawler com texto a correr em ciclo até ao Stop.",
+    "category": "Notícias",
+    "thumbFrame": 330
+  },
+  {
+    "file": "previsao-do-tempo.json",
+    "title": "Previsão do tempo",
+    "desc": "Três dias com ícone, máxima e mínima; cidade editável.",
+    "category": "Meteorologia"
+  },
+  {
+    "file": "marcador-desporto.json",
+    "title": "Marcador desportivo",
+    "desc": "Equipas, resultado, parte e tempo de jogo no canto.",
+    "category": "Desporto"
+  },
+  {
+    "file": "abertura-desporto.json",
+    "title": "Abertura desportiva",
+    "desc": "Ecrã inteiro com faixas, título e subtítulo.",
+    "category": "Desporto"
+  },
+  {
+    "file": "ao-vivo-canto.json",
+    "title": "\"Ao vivo\" no canto",
+    "desc": "Indicador com ponto a piscar em ciclo enquanto está no ar.",
+    "category": "Canal",
+    "thumbFrame": 14
+  }
+]

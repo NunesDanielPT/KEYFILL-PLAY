@@ -1,0 +1,448 @@
+{
+  "format": "keyfill-play",
+  "version": 1,
+  "name": "abertura-desporto",
+  "width": 1920,
+  "height": 1080,
+  "fps": 50,
+  "duration": 126,
+  "background": "transparent",
+  "layers": [
+    {
+      "id": "linha-54",
+      "name": "Linha",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 125,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 760,
+        "y": 580,
+        "width": 400,
+        "height": 4,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "#a066ff",
+        "radius": 0,
+        "originX": 0.5
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 44,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 62,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 72,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 84,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "subt-tulo-53",
+      "name": "Subtítulo",
+      "type": "text",
+      "key": "_subtitulo",
+      "label": "Subtítulo",
+      "start": 0,
+      "end": 125,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 360,
+        "y": 590,
+        "width": 1200,
+        "height": 70,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "Estádio Nacional  ·  20:45",
+        "color": "#d9c8ff",
+        "fontSize": 40,
+        "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "500",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "autoFit": true
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 50,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 66,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 72,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 84,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 50,
+            "value": 620,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 66,
+            "value": 590,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 72,
+            "value": 590,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 84,
+            "value": 620,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-tulo-52",
+      "name": "Título",
+      "type": "text",
+      "key": "_titulo",
+      "label": "Título",
+      "start": 0,
+      "end": 125,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 160,
+        "y": 380,
+        "width": 1600,
+        "height": 200,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "FINAL DA TAÇA",
+        "color": "#ffffff",
+        "fontSize": 150,
+        "fontFamily": "Bahnschrift, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "letterSpacing": 6,
+        "autoFit": true,
+        "shadowColor": "rgba(0,0,0,0.6)",
+        "shadowY": 8,
+        "shadowBlur": 24
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 30,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 46,
+            "value": 1,
+            "ease": "easeInOut"
+          },
+          {
+            "frame": 76,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 90,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "scaleX": [
+          {
+            "frame": 30,
+            "value": 1.35,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 56,
+            "value": 1,
+            "ease": "easeInOut"
+          },
+          {
+            "frame": 76,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 90,
+            "value": 0.9,
+            "ease": "easeInOut"
+          }
+        ],
+        "scaleY": [
+          {
+            "frame": 30,
+            "value": 1.35,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 56,
+            "value": 1,
+            "ease": "easeInOut"
+          },
+          {
+            "frame": 76,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 90,
+            "value": 0.9,
+            "ease": "easeInOut"
+          }
+        ],
+        "letterSpacing": [
+          {
+            "frame": 30,
+            "value": 40,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 64,
+            "value": 6,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faixa-3-51",
+      "name": "Faixa 3",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 125,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": -600,
+        "y": 1000,
+        "width": 3200,
+        "height": 14,
+        "rotation": -12,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 0.8,
+        "fill": "#ffffff",
+        "radius": 0
+      },
+      "tracks": {
+        "x": [
+          {
+            "frame": 12,
+            "value": -3400,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 42,
+            "value": -600,
+            "ease": "linear"
+          },
+          {
+            "frame": 82,
+            "value": -500,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 106,
+            "value": 2200,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faixa-2-50",
+      "name": "Faixa 2",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 125,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": -600,
+        "y": 910,
+        "width": 3200,
+        "height": 60,
+        "rotation": -12,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 0.9,
+        "fill": "#ff4d6a",
+        "radius": 0
+      },
+      "tracks": {
+        "x": [
+          {
+            "frame": 8,
+            "value": -3400,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 38,
+            "value": -600,
+            "ease": "linear"
+          },
+          {
+            "frame": 82,
+            "value": -500,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 103,
+            "value": 2200,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faixa-1-49",
+      "name": "Faixa 1",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 125,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": -600,
+        "y": 820,
+        "width": 3200,
+        "height": 60,
+        "rotation": -12,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 0.9,
+        "fill": "#a066ff",
+        "radius": 0
+      },
+      "tracks": {
+        "x": [
+          {
+            "frame": 4,
+            "value": -3400,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 34,
+            "value": -600,
+            "ease": "linear"
+          },
+          {
+            "frame": 82,
+            "value": -500,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 100,
+            "value": 2200,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fundo-48",
+      "name": "Fundo",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 125,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "radial-gradient(circle, #1b1440 0%, #07060f 75%)",
+        "radius": 0
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 0,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 10,
+            "value": 1,
+            "ease": "easeInOut"
+          },
+          {
+            "frame": 96,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 112,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "frame": 72,
+      "type": "outro"
+    }
+  ],
+  "script": "",
+  "assets": {}
+}

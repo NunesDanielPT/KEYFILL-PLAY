@@ -182,8 +182,7 @@
     var ul = $('#layers');
     ul.innerHTML = '';
     if (!S.project.layers.length) {
-      ul.appendChild(el('li', { class: 'empty-hint', text: 'Sem camadas. Usa os botões Texto, Retângulo, Elipse ou Imagem.' }));
-      ul.lastChild.style.cssText = 'color:var(--muted);font-size:12px;cursor:default;white-space:normal';
+      ul.appendChild(el('li', { class: 'empty-hint' }, ['Sem camadas. Usa os botões Texto, Retângulo, Elipse ou Imagem, ou ', el('a', { href: '#', text: 'abre um exemplo', onclick: function (ev) { ev.preventDefault(); cmd.example(); } }), '.']));
       return;
     }
     S.project.layers.forEach(function (l) {
@@ -970,7 +969,7 @@
     open: function () { openProject(); },
     save: function () { doSave(false); },
     saveAs: function () { doSave(true); },
-    example: function () { if (confirmDiscard()) api.example().then(function (p) { setProject(p, null); S.saved = ''; updateDirty(); }).catch(showError); },
+    example: function () { stopPlayback(); window.KeyfillIO.openExamples(); },
     addText: function () { addLayer('text'); },
     addRect: function () { addLayer('rect'); },
     addEllipse: function () { addLayer('ellipse'); },

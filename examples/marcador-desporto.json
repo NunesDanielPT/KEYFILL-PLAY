@@ -1,0 +1,718 @@
+{
+  "format": "keyfill-play",
+  "version": 1,
+  "name": "marcador-desporto",
+  "width": 1920,
+  "height": 1080,
+  "fps": 50,
+  "duration": 70,
+  "background": "transparent",
+  "layers": [
+    {
+      "id": "tempo-47",
+      "name": "Tempo",
+      "type": "text",
+      "key": "_tempo",
+      "label": "Tempo de jogo",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 700,
+        "y": 50,
+        "width": 150,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "67'",
+        "color": "#ffffff",
+        "fontSize": 34,
+        "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 20,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 32,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 42,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 50,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 20,
+            "value": 70,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 32,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 42,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 50,
+            "value": 70,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "parte-46",
+      "name": "Parte",
+      "type": "text",
+      "key": "_parte",
+      "label": "Parte",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 640,
+        "y": 50,
+        "width": 60,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "2ª",
+        "color": "#b8b6c6",
+        "fontSize": 24,
+        "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "700",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 18,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 30,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 44,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 52,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 18,
+            "value": 70,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 30,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 44,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 52,
+            "value": 70,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "equipa-b-45",
+      "name": "Equipa B",
+      "type": "text",
+      "key": "_equipaB",
+      "label": "Equipa B",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 450,
+        "y": 50,
+        "width": 190,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "DRAGÕES",
+        "color": "#ffffff",
+        "fontSize": 30,
+        "fontFamily": "Bahnschrift, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "autoFit": true
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 16,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 28,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 44,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 52,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 16,
+            "value": 70,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 28,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 44,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 52,
+            "value": 70,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "golos-b-44",
+      "name": "Golos B",
+      "type": "text",
+      "key": "_golosB",
+      "label": "Golos B",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 350,
+        "y": 50,
+        "width": 100,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "1",
+        "color": "#ffffff",
+        "fontSize": 40,
+        "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 15,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 27,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 44,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 52,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 15,
+            "value": 70,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 27,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 44,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 52,
+            "value": 70,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "golos-a-43",
+      "name": "Golos A",
+      "type": "text",
+      "key": "_golosA",
+      "label": "Golos A",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 250,
+        "y": 50,
+        "width": 100,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "2",
+        "color": "#ffffff",
+        "fontSize": 40,
+        "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 14,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 26,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 44,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 52,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 14,
+            "value": 70,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 26,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 44,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 52,
+            "value": 70,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "equipa-a-42",
+      "name": "Equipa A",
+      "type": "text",
+      "key": "_equipaA",
+      "label": "Equipa A",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 60,
+        "y": 50,
+        "width": 190,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "LEÕES",
+        "color": "#ffffff",
+        "fontSize": 30,
+        "fontFamily": "Bahnschrift, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "autoFit": true
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 12,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 24,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 44,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 52,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 12,
+            "value": 70,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 24,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 44,
+            "value": 50,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 52,
+            "value": 70,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fundo-resultado-41",
+      "name": "Fundo resultado",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 250,
+        "y": 50,
+        "width": 200,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "rgba(255,255,255,0.1)",
+        "radius": 0,
+        "originY": 0.5
+      },
+      "tracks": {
+        "scaleY": [
+          {
+            "frame": 8,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 20,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 48,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 58,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cor-equipa-b-40",
+      "name": "Cor equipa B",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 450,
+        "y": 108,
+        "width": 190,
+        "height": 6,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "#1e7bff",
+        "radius": 0,
+        "originX": 0
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 14,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 26,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 46,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 56,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cor-equipa-a-39",
+      "name": "Cor equipa A",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 60,
+        "y": 108,
+        "width": 190,
+        "height": 6,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "#e3122b",
+        "radius": 0,
+        "originX": 0
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 12,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 24,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 46,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 56,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "caixa-tempo-38",
+      "name": "Caixa tempo",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 700,
+        "y": 50,
+        "width": 150,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "#a066ff",
+        "radius": 10,
+        "originX": 0
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 10,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 24,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 46,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 58,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "caixa-37",
+      "name": "Caixa",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 60,
+        "y": 50,
+        "width": 640,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "rgba(12,12,18,0.94)",
+        "radius": 10,
+        "originX": 0
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 0,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 16,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 52,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 66,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "frame": 40,
+      "type": "outro"
+    }
+  ],
+  "script": "",
+  "assets": {}
+}

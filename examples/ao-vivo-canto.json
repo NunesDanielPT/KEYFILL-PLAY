@@ -1,0 +1,206 @@
+{
+  "format": "keyfill-play",
+  "version": 1,
+  "name": "ao-vivo-canto",
+  "width": 1920,
+  "height": 1080,
+  "fps": 50,
+  "duration": 70,
+  "background": "transparent",
+  "layers": [
+    {
+      "id": "texto-57",
+      "name": "Texto",
+      "type": "text",
+      "key": "_texto",
+      "label": "Texto",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 1614,
+        "y": 60,
+        "width": 210,
+        "height": 60,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "AO VIVO",
+        "color": "#ffffff",
+        "fontSize": 28,
+        "fontFamily": "Bahnschrift, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "left",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "letterSpacing": 3
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 8,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 18,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 50,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 58,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "x": [
+          {
+            "frame": 8,
+            "value": 1634,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 18,
+            "value": 1614,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 50,
+            "value": 1614,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 58,
+            "value": 1634,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ponto-56",
+      "name": "Ponto",
+      "type": "ellipse",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 1584,
+        "y": 80,
+        "width": 20,
+        "height": 20,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "#ff2a3d"
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 6,
+            "value": 0,
+            "ease": "easeInOut"
+          },
+          {
+            "frame": 12,
+            "value": 1,
+            "ease": "easeInOut"
+          },
+          {
+            "frame": 24,
+            "value": 0.25,
+            "ease": "easeInOut"
+          },
+          {
+            "frame": 36,
+            "value": 1,
+            "ease": "easeInOut"
+          },
+          {
+            "frame": 54,
+            "value": 1,
+            "ease": "easeInOut"
+          },
+          {
+            "frame": 60,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fundo-55",
+      "name": "Fundo",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 69,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 1560,
+        "y": 60,
+        "width": 280,
+        "height": 60,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "rgba(12,12,18,0.9)",
+        "radius": 30,
+        "originX": 1
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 0,
+            "value": 0,
+            "ease": "easeOutBack"
+          },
+          {
+            "frame": 14,
+            "value": 1,
+            "ease": "easeInOut"
+          },
+          {
+            "frame": 56,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 68,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "frame": 36,
+      "type": "loop",
+      "to": 12
+    },
+    {
+      "frame": 50,
+      "type": "outro"
+    }
+  ],
+  "script": "",
+  "assets": {}
+}

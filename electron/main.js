@@ -156,7 +156,8 @@ ipcMain.handle('app:open-external', (_e, url) => {
   if (/^https:\/\//.test(url)) shell.openExternal(url);
 });
 
-ipcMain.handle('project:example', () => kfp.load(path.join(ROOT, 'examples', 'lower-third.json')));
+ipcMain.handle('project:examples', () => JSON.parse(fs.readFileSync(path.join(ROOT, 'examples', 'index.json'), 'utf8')));
+ipcMain.handle('project:example', (_e, file) => kfp.load(path.join(ROOT, 'examples', path.basename(file || 'lower-third.json'))));
 
 ipcMain.handle('project:open', async (_e, file) => {
   const remember = (r) => { if (r && r.path && /\.kfp$/i.test(r.path)) settings.set({ lastProject: r.path }); return r; };

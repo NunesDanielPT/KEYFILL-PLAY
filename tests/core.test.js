@@ -79,3 +79,16 @@ test('nome de ficheiro seguro', () => {
   assert.equal(X.safeFileName('Lower third: "Ana"/2'), 'Lower-third-Ana2');
   assert.equal(X.safeFileName(''), 'grafismo');
 });
+
+test('todos os exemplos da galeria abrem e exportam', () => {
+  const dir = path.join(__dirname, '..', 'examples');
+  const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+  assert.ok(index.length >= 8);
+  for (const ex of index) {
+    const p = P.normalize(JSON.parse(fs.readFileSync(path.join(dir, ex.file), 'utf8')));
+    assert.ok(p.layers.length > 0, ex.file);
+    assert.ok(p.actions.some((a) => a.type === 'outro'), ex.file + ' tem Outro');
+    assert.ok(P.fieldsOf(p).length > 0, ex.file + ' tem campos');
+    assert.match(X.buildTemplateHtml(p, runtime), /KEYFILL_PROJECT/);
+  }
+});

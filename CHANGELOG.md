@@ -1,5 +1,10 @@
 # KEYFILL PLAY — novidades
 
+## 0.4.0
+
+- **Galeria de exemplos** (botão Exemplos ou Ficheiro › Exemplos…), com miniaturas: lower third, lower third moderno, notícias de última hora, rodapé que corre (crawler em ciclo), previsão do tempo, marcador desportivo, abertura desportiva e "ao vivo" no canto
+- Os campos do operador aparecem pela ordem de leitura no ecrã (de cima para baixo, da esquerda para a direita)
+
 ## 0.3.2
 
 - O tema escolhe-se só nas Definições (Ficheiro › Definições › Geral); saíram os quadrados de tema da barra de cima

@@ -1,0 +1,396 @@
+{
+  "format": "keyfill-play",
+  "version": 1,
+  "name": "lower-third-moderno",
+  "width": 1920,
+  "height": 1080,
+  "fps": 50,
+  "duration": 76,
+  "background": "transparent",
+  "layers": [
+    {
+      "id": "cargo-6",
+      "name": "Cargo",
+      "type": "text",
+      "key": "_cargo",
+      "label": "Cargo",
+      "start": 0,
+      "end": 75,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 290,
+        "y": 906,
+        "width": 520,
+        "height": 44,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "Diretora de produção",
+        "color": "#ffffff",
+        "fontSize": 24,
+        "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "500",
+        "align": "left",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "autoFit": true
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 20,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 34,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 45,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 54,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "x": [
+          {
+            "frame": 20,
+            "value": 266,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 34,
+            "value": 290,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 45,
+            "value": 290,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 54,
+            "value": 266,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nome-5",
+      "name": "Nome",
+      "type": "text",
+      "key": "_nome",
+      "label": "Nome",
+      "start": 0,
+      "end": 75,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 290,
+        "y": 830,
+        "width": 710,
+        "height": 76,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "Joana Marques",
+        "color": "#111118",
+        "fontSize": 44,
+        "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "left",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "uppercase": true,
+        "autoFit": true,
+        "letterSpacing": 0.5
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 16,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 30,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 45,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 54,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "x": [
+          {
+            "frame": 16,
+            "value": 266,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 30,
+            "value": 290,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 45,
+            "value": 290,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 54,
+            "value": 266,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sigla-4",
+      "name": "Sigla",
+      "type": "text",
+      "key": "_sigla",
+      "label": "Sigla / número",
+      "start": 0,
+      "end": 75,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 140,
+        "y": 830,
+        "width": 120,
+        "height": 120,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "PT",
+        "color": "#ffffff",
+        "fontSize": 44,
+        "fontFamily": "Bahnschrift, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 10,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 20,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 54,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 60,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 10,
+            "value": 850,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 20,
+            "value": 830,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 54,
+            "value": 830,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 60,
+            "value": 850,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faixa-cargo-3",
+      "name": "Faixa cargo",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 75,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 260,
+        "y": 906,
+        "width": 560,
+        "height": 44,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "rgba(16,16,24,0.92)",
+        "radius": 0,
+        "originX": 0
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 12,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 30,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 48,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 62,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faixa-nome-2",
+      "name": "Faixa nome",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 75,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 260,
+        "y": 830,
+        "width": 760,
+        "height": 76,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "#ffffff",
+        "radius": 0,
+        "originX": 0
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 6,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 24,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 50,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 64,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bloco-1",
+      "name": "Bloco",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 75,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 140,
+        "y": 830,
+        "width": 120,
+        "height": 120,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "#ff4d6a",
+        "radius": 0,
+        "originY": 1
+      },
+      "tracks": {
+        "scaleY": [
+          {
+            "frame": 0,
+            "value": 0,
+            "ease": "easeOutBack"
+          },
+          {
+            "frame": 12,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 58,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 70,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "frame": 45,
+      "type": "outro"
+    }
+  ],
+  "script": "",
+  "assets": {}
+}

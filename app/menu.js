@@ -26,7 +26,7 @@
     { id: 'file', label: 'Ficheiro', items: [
       { label: 'Novo projeto', key: 'Ctrl+N', run: editorCmd('new') },
       { label: 'Abrir…', key: 'Ctrl+O', run: editorCmd('open') },
-      { label: 'Abrir o exemplo', run: editorCmd('example') },
+      { label: 'Exemplos…', run: editorCmd('example') },
       '-',
       { label: 'Guardar', key: 'Ctrl+S', run: editorCmd('save') },
       { label: 'Guardar como…', key: 'Ctrl+Shift+S', run: editorCmd('saveAs') },

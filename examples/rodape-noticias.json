@@ -1,0 +1,254 @@
+{
+  "format": "keyfill-play",
+  "version": 1,
+  "name": "rodape-noticias",
+  "width": 1920,
+  "height": 1080,
+  "fps": 50,
+  "duration": 927,
+  "background": "transparent",
+  "layers": [
+    {
+      "id": "texto-etiqueta-18",
+      "name": "Texto etiqueta",
+      "type": "text",
+      "key": "_etiqueta",
+      "label": "Etiqueta",
+      "start": 0,
+      "end": 926,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 0,
+        "y": 990,
+        "width": 250,
+        "height": 70,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "DIRETO",
+        "color": "#ffffff",
+        "fontSize": 32,
+        "fontFamily": "Bahnschrift, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "letterSpacing": 2
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 12,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 22,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 901,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 909,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "etiqueta-17",
+      "name": "Etiqueta",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 926,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 0,
+        "y": 990,
+        "width": 250,
+        "height": 70,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "#a066ff",
+        "radius": 0,
+        "originX": 0
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 6,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 20,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 905,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 919,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "texto-16",
+      "name": "Texto",
+      "type": "text",
+      "key": "_texto",
+      "label": "Texto do rodapé",
+      "start": 0,
+      "end": 926,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 1920,
+        "y": 990,
+        "width": 9000,
+        "height": 70,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "Bolsa de Lisboa fecha em alta de 1,2%   •   Chuva forte prevista para o norte a partir de amanhã   •   Seleção nacional convocada para o jogo de quinta-feira   •   Metro de Lisboa com circulação normal em todas as linhas",
+        "color": "#ffffff",
+        "fontSize": 32,
+        "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "600",
+        "align": "left",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "autoFit": false
+      },
+      "tracks": {
+        "x": [
+          {
+            "frame": 30,
+            "value": 1920,
+            "ease": "linear"
+          },
+          {
+            "frame": 900,
+            "value": -4600,
+            "ease": "easeInOut"
+          }
+        ],
+        "opacity": [
+          {
+            "frame": 901,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 913,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "barra-15",
+      "name": "Barra",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 926,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 0,
+        "y": 990,
+        "width": 1920,
+        "height": 70,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "rgba(10,10,18,0.92)",
+        "radius": 0
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 0,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 16,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 901,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 917,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 0,
+            "value": 1070,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 16,
+            "value": 990,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 901,
+            "value": 990,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 917,
+            "value": 1070,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "frame": 900,
+      "type": "loop",
+      "to": 30
+    },
+    {
+      "frame": 901,
+      "type": "outro"
+    }
+  ],
+  "script": "",
+  "assets": {}
+}

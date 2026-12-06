@@ -1,0 +1,518 @@
+{
+  "format": "keyfill-play",
+  "version": 1,
+  "name": "noticias-ultima-hora",
+  "width": 1920,
+  "height": 1080,
+  "fps": 50,
+  "duration": 80,
+  "background": "transparent",
+  "layers": [
+    {
+      "id": "canal-14",
+      "name": "Canal",
+      "type": "text",
+      "key": "_canal",
+      "label": "Nome do canal",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 1620,
+        "y": 60,
+        "width": 220,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "NOTÍCIAS",
+        "color": "#ffffff",
+        "fontSize": 30,
+        "fontFamily": "Bahnschrift, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "letterSpacing": 2
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 4,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 18,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 60,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 72,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 4,
+            "value": 30,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 18,
+            "value": 60,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 60,
+            "value": 60,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 72,
+            "value": 30,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "log-tipo-13",
+      "name": "Logótipo",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 1620,
+        "y": 60,
+        "width": 220,
+        "height": 64,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "rgba(11,31,77,0.9)",
+        "radius": 8
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 0,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 16,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 60,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 74,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "y": [
+          {
+            "frame": 0,
+            "value": 30,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 16,
+            "value": 60,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 60,
+            "value": 60,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 74,
+            "value": 30,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "resumo-12",
+      "name": "Resumo",
+      "type": "text",
+      "key": "_resumo",
+      "label": "Resumo",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 390,
+        "y": 946,
+        "width": 1400,
+        "height": 48,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "Investimento de 2 mil milhões até 2030 · Linha Lisboa–Porto em 1h15",
+        "color": "#0b1f4d",
+        "fontSize": 26,
+        "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "600",
+        "align": "left",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "autoFit": true
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 22,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 38,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 46,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 56,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "x": [
+          {
+            "frame": 22,
+            "value": 430,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 38,
+            "value": 390,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 46,
+            "value": 390,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 56,
+            "value": 430,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-tulo-11",
+      "name": "Título",
+      "type": "text",
+      "key": "_titulo",
+      "label": "Título",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 390,
+        "y": 850,
+        "width": 1400,
+        "height": 96,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "Governo anuncia novo plano para a ferrovia",
+        "color": "#ffffff",
+        "fontSize": 50,
+        "fontFamily": "Inter, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "left",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "autoFit": true
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 18,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 34,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 46,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 56,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ],
+        "x": [
+          {
+            "frame": 18,
+            "value": 430,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 34,
+            "value": 390,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 46,
+            "value": 390,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 56,
+            "value": 430,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "texto-etiqueta-10",
+      "name": "Texto etiqueta",
+      "type": "text",
+      "key": "_etiqueta",
+      "label": "Etiqueta",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 100,
+        "y": 850,
+        "width": 260,
+        "height": 144,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "ÚLTIMA\nHORA",
+        "color": "#ffffff",
+        "fontSize": 46,
+        "fontFamily": "Bahnschrift, \"Segoe UI\", Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "center",
+        "valign": "center",
+        "lineHeight": 1,
+        "padding": 0
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 8,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 18,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 56,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 64,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "etiqueta-9",
+      "name": "Etiqueta",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 100,
+        "y": 850,
+        "width": 260,
+        "height": 144,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "#e3122b",
+        "radius": 0,
+        "originX": 1
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 0,
+            "value": 0,
+            "ease": "easeOutBack"
+          },
+          {
+            "frame": 14,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 60,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 74,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faixa-resumo-8",
+      "name": "Faixa resumo",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 360,
+        "y": 946,
+        "width": 1460,
+        "height": 48,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "rgba(255,255,255,0.95)",
+        "radius": 0,
+        "originX": 0
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 14,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 34,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 50,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 66,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faixa-t-tulo-7",
+      "name": "Faixa título",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 360,
+        "y": 850,
+        "width": 1460,
+        "height": 96,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "linear-gradient(90deg, #0b1f4d 0%, #123a8a 100%)",
+        "radius": 0,
+        "originX": 0
+      },
+      "tracks": {
+        "scaleX": [
+          {
+            "frame": 8,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 28,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 54,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 70,
+            "value": 0,
+            "ease": "easeInOut"
+          }
+        ]
+      }
+    }
+  ],
+  "actions": [
+    {
+      "frame": 46,
+      "type": "outro"
+    }
+  ],
+  "script": "",
+  "assets": {}
+}

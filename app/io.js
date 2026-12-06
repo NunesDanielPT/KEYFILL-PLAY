@@ -213,5 +213,36 @@
     close = dialog('Exportar', body, { width: 860 });
   }
 
-  window.KeyfillIO = { openImport: openImport, openExport: openExport, dialog: dialog };
+  /* ================================================================== */
+  /* Galeria de exemplos                                                 */
+  /* ================================================================== */
+
+  function openExamples() {
+    var R = window.KeyfillRuntime;
+    var body = el('div', { class: 'gallery' });
+    var close = dialog('Exemplos', body, { width: 1080 });
+    body.appendChild(el('div', { class: 'hint', text: 'Abre um exemplo para ver como está feito e adapta-o. Os textos com chave mudam-se no modo Operar ou no playout.' }));
+    var grid = el('div', { class: 'gallery-grid' });
+    body.appendChild(grid);
+    api.examples().then(function (list) {
+      list.forEach(function (ex) {
+        var thumb = el('div', { class: 'thumb' }, [el('div', { class: 'bg checker' })]);
+        var card = el('button', { class: 'ex-card', onclick: function () {
+          api.example(ex.file).then(function (p) { if (E().loadProject(p)) { close(); E().toast('Exemplo aberto: ' + ex.title); } }).catch(E().showError);
+        } }, [thumb, el('div', { class: 'ex-txt' }, [el('span', { class: 'ex-cat', text: ex.category || '' }), el('b', { text: ex.title }), el('span', { text: ex.desc || '' })])]);
+        grid.appendChild(card);
+        api.example(ex.file).then(function (p) {
+          var host = el('div', { class: 'thumb-host' });
+          thumb.appendChild(host);
+          var c = new R.Composition(p, { container: host, editor: true });
+          var w = thumb.clientWidth || 320, h = thumb.clientHeight || 180;
+          c.fitTo(w, h);
+          c.stage.classList.add('solid');
+          c.seek(ex.thumbFrame != null ? ex.thumbFrame : c.holdFrame());
+        }).catch(function () { thumb.appendChild(el('span', { class: 'hint', text: 'sem pré-visualização' })); });
+      });
+    }).catch(E().showError);
+  }
+
+  window.KeyfillIO = { openImport: openImport, openExport: openExport, openExamples: openExamples, dialog: dialog };
 })();
