@@ -1,5 +1,9 @@
 # KEYFILL PLAY — novidades
 
+## 0.2.1
+
+- Instalação com os ficheiros da app soltos (sem arquivo asar), para o importador de PSD carregar sempre
+
 ## 0.2.0
 
 - **Modo Operar**, separado do Criar: alinhamento de grafismos (cada item com os seus valores e a sua camada), monitores de Preview e Programa, botões TAKE / NEXT / STOP / UPDATE / LIMPAR com atalhos (F1–F4, Enter, Espaço, Shift+Esc), vários grafismos no ar em camadas diferentes, alinhamentos .kfr
