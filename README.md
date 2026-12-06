@@ -14,7 +14,7 @@ Criado por / Created by **Daniel Nunes** — [github.com/NunesDanielPT](https://
 
 Instala pelo **ShowKit** ou descarrega o `KEYFILL-PLAY-Setup-x.y.z.exe` da [última release](https://github.com/NunesDanielPT/KEYFILL-PLAY/releases/latest) (Windows 10/11, 64 bits).
 
-## O que já faz (0.1)
+## O que já faz (0.1.1)
 
 - **Camadas**: texto, retângulo, elipse e imagem (PNG, JPG, SVG, GIF, WebP embutidas no projeto)
 - **Animação** com keyframes em posição, tamanho, rotação, escala, opacidade, cores, desfoque, sombra, cantos, contorno, tamanho e espaçamento do texto
@@ -25,6 +25,7 @@ Instala pelo **ShowKit** ou descarrega o `KEYFILL-PLAY-Setup-x.y.z.exe` da [últ
 - **Testar**: janela com Play / Next / Stop / Update que corre exatamente o HTML exportado
 - **Exportar HTML**: ficheiro único, sem dependências, com definição de campos para CasparCG (GDD) e SPX embutida
 - Projetos `.kfp` (ZIP com `project.json` + imagens), desfazer/refazer, atalhos de teclado
+- Três temas de interface (escuro, médio e claro), como no Photoshop
 
 ## Usar o template exportado
 

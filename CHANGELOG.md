@@ -1,5 +1,9 @@
 # KEYFILL PLAY — novidades
 
+## 0.1.1
+
+- Três temas de interface, como no Photoshop: escuro (quase preto), médio e claro. Escolhe nos quadrados ao lado de desfazer/refazer; a escolha fica guardada
+
 ## 0.1.0
 
 - Primeira versão
