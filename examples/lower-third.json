@@ -1,0 +1,244 @@
+{
+  "format": "keyfill-play",
+  "version": 1,
+  "name": "lower-third",
+  "width": 1920,
+  "height": 1080,
+  "fps": 50,
+  "duration": 80,
+  "background": "transparent",
+  "actions": [
+    {
+      "frame": 40,
+      "type": "outro"
+    }
+  ],
+  "script": "",
+  "assets": {},
+  "layers": [
+    {
+      "id": "nome",
+      "name": "Nome",
+      "type": "text",
+      "key": "_nome",
+      "label": "Nome",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 260,
+        "y": 828,
+        "width": 900,
+        "height": 74,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "DANIEL NUNES",
+        "color": "#ffffff",
+        "fontSize": 56,
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontWeight": "800",
+        "align": "left",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "autoFit": true,
+        "letterSpacing": 1
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 10,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 28,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 40,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 54,
+            "value": 0
+          }
+        ],
+        "x": [
+          {
+            "frame": 10,
+            "value": 220,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 30,
+            "value": 260
+          }
+        ]
+      }
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo",
+      "type": "text",
+      "key": "_cargo",
+      "label": "Cargo / função",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 260,
+        "y": 900,
+        "width": 900,
+        "height": 44,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "text": "Realização e grafismo",
+        "color": "#d9c8ff",
+        "fontSize": 30,
+        "fontFamily": "Inter, Arial, sans-serif",
+        "fontWeight": "500",
+        "align": "left",
+        "valign": "center",
+        "lineHeight": 1.1,
+        "padding": 0,
+        "autoFit": true
+      },
+      "tracks": {
+        "opacity": [
+          {
+            "frame": 16,
+            "value": 0,
+            "ease": "easeOut"
+          },
+          {
+            "frame": 34,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 42,
+            "value": 1,
+            "ease": "easeIn"
+          },
+          {
+            "frame": 56,
+            "value": 0
+          }
+        ],
+        "x": [
+          {
+            "frame": 16,
+            "value": 220,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 36,
+            "value": 260
+          }
+        ]
+      }
+    },
+    {
+      "id": "barra",
+      "name": "Barra",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 200,
+        "y": 820,
+        "width": 16,
+        "height": 132,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "#a066ff",
+        "radius": 0
+      },
+      "tracks": {
+        "scaleY": [
+          {
+            "frame": 0,
+            "value": 0,
+            "ease": "easeOutBack"
+          },
+          {
+            "frame": 14,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 48,
+            "value": 1,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 64,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "fundo",
+      "name": "Fundo",
+      "type": "rect",
+      "key": "",
+      "label": "",
+      "start": 0,
+      "end": 79,
+      "visible": true,
+      "locked": false,
+      "props": {
+        "x": 200,
+        "y": 820,
+        "width": 1000,
+        "height": 132,
+        "rotation": 0,
+        "scaleX": 1,
+        "scaleY": 1,
+        "opacity": 1,
+        "fill": "rgba(14,12,24,0.88)",
+        "radius": 0,
+        "clip": true
+      },
+      "tracks": {
+        "width": [
+          {
+            "frame": 6,
+            "value": 0,
+            "ease": "easeOutExpo"
+          },
+          {
+            "frame": 28,
+            "value": 1000,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 44,
+            "value": 1000,
+            "ease": "easeInExpo"
+          },
+          {
+            "frame": 64,
+            "value": 0
+          }
+        ]
+      }
+    }
+  ]
+}
