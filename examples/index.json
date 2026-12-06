@@ -3,50 +3,58 @@
     "file": "lower-third.json",
     "title": "Lower third",
     "desc": "Nome e cargo com barra e fundo que abrem da esquerda.",
-    "category": "Oráculos"
+    "category": "Oráculos",
+    "thumb": "thumbs/lower-third.jpg"
   },
   {
     "file": "lower-third-moderno.json",
     "title": "Lower third moderno",
     "desc": "Faixa branca com sigla, nome e cargo; entra por camadas.",
-    "category": "Oráculos"
+    "category": "Oráculos",
+    "thumb": "thumbs/lower-third-moderno.jpg"
   },
   {
     "file": "noticias-ultima-hora.json",
     "title": "Notícias · última hora",
     "desc": "Etiqueta, título, resumo e logótipo do canal.",
-    "category": "Notícias"
+    "category": "Notícias",
+    "thumb": "thumbs/noticias-ultima-hora.jpg"
   },
   {
     "file": "rodape-noticias.json",
     "title": "Rodapé que corre",
     "desc": "Crawler com texto a correr em ciclo até ao Stop.",
     "category": "Notícias",
-    "thumbFrame": 330
+    "thumbFrame": 330,
+    "thumb": "thumbs/rodape-noticias.jpg"
   },
   {
     "file": "previsao-do-tempo.json",
     "title": "Previsão do tempo",
     "desc": "Três dias com ícone, máxima e mínima; cidade editável.",
-    "category": "Meteorologia"
+    "category": "Meteorologia",
+    "thumb": "thumbs/previsao-do-tempo.jpg"
   },
   {
     "file": "marcador-desporto.json",
     "title": "Marcador desportivo",
     "desc": "Equipas, resultado, parte e tempo de jogo no canto.",
-    "category": "Desporto"
+    "category": "Desporto",
+    "thumb": "thumbs/marcador-desporto.jpg"
   },
   {
     "file": "abertura-desporto.json",
     "title": "Abertura desportiva",
     "desc": "Ecrã inteiro com faixas, título e subtítulo.",
-    "category": "Desporto"
+    "category": "Desporto",
+    "thumb": "thumbs/abertura-desporto.jpg"
   },
   {
     "file": "ao-vivo-canto.json",
     "title": "\"Ao vivo\" no canto",
     "desc": "Indicador com ponto a piscar em ciclo enquanto está no ar.",
     "category": "Canal",
-    "thumbFrame": 14
+    "thumbFrame": 14,
+    "thumb": "thumbs/ao-vivo-canto.jpg"
   }
 ]

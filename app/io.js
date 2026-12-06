@@ -220,26 +220,58 @@
   function openExamples() {
     var R = window.KeyfillRuntime;
     var body = el('div', { class: 'gallery' });
-    var close = dialog('Exemplos', body, { width: 1080 });
-    body.appendChild(el('div', { class: 'hint', text: 'Abre um exemplo para ver como está feito e adapta-o. Os textos com chave mudam-se no modo Operar ou no playout.' }));
+    var playing = null;
+    var stopPreview = function () { if (playing) { playing.comp.pause(); playing.comp._onEnd = null; playing.host.remove(); playing.thumb.classList.remove('live'); playing = null; } };
+    var close = dialog('Exemplos', body, { width: 1080, onClose: stopPreview });
+    body.appendChild(el('div', { class: 'hint', text: 'Passa o rato por cima de um exemplo para ver a animação; clica para o abrir e adaptar.' }));
     var grid = el('div', { class: 'gallery-grid' });
     body.appendChild(grid);
+    var cache = {};
+    var load = function (file) { return cache[file] || (cache[file] = api.example(file)); };
+
+    function preview(ex, thumb) {
+      stopPreview();
+      load(ex.file).then(function (p) {
+        if (!thumb.matches(':hover')) return;
+        var host = el('div', { class: 'thumb-host' });
+        thumb.appendChild(host);
+        var c = new R.Composition(P.clone(p), { container: host, editor: true });
+        c.fitTo(thumb.clientWidth || 320, thumb.clientHeight || 180);
+        c.stage.classList.add('solid');
+        playing = { comp: c, host: host, thumb: thumb };
+        thumb.classList.add('live');
+        // toca a entrada, fica um pouco no ar e repete (o rodapé e o "ao vivo" correm o ciclo)
+        var hold = c.holdFrame();
+        var loopUntil = ex.thumbFrame != null ? Math.max(hold, ex.thumbFrame) : hold;
+        var run = function () {
+          if (!playing || playing.comp !== c) return;
+          c.seek(0);
+          c.play();
+          var timer = setInterval(function () {
+            if (!playing || playing.comp !== c) return clearInterval(timer);
+            if (c.activeFrame >= loopUntil) {
+              clearInterval(timer);
+              c.pause();
+              setTimeout(function () { if (playing && playing.comp === c) { c.play({ from: loopUntil }); c._onEnd = function () { setTimeout(run, 400); }; } }, 1200);
+            }
+          }, 30);
+        };
+        run();
+      }).catch(function () { /* fica a imagem */ });
+    }
+
     api.examples().then(function (list) {
       list.forEach(function (ex) {
-        var thumb = el('div', { class: 'thumb' }, [el('div', { class: 'bg checker' })]);
+        var thumb = el('div', { class: 'thumb' }, [
+          ex.thumb ? el('img', { src: '../examples/' + ex.thumb, alt: ex.title, draggable: 'false' }) : el('div', { class: 'bg' })
+        ]);
+        thumb.addEventListener('mouseenter', function () { preview(ex, thumb); });
+        thumb.addEventListener('mouseleave', stopPreview);
         var card = el('button', { class: 'ex-card', onclick: function () {
-          api.example(ex.file).then(function (p) { if (E().loadProject(p)) { close(); E().toast('Exemplo aberto: ' + ex.title); } }).catch(E().showError);
+          stopPreview();
+          load(ex.file).then(function (p) { if (E().loadProject(P.clone(p))) { close(); E().toast('Exemplo aberto: ' + ex.title); } }).catch(E().showError);
         } }, [thumb, el('div', { class: 'ex-txt' }, [el('span', { class: 'ex-cat', text: ex.category || '' }), el('b', { text: ex.title }), el('span', { text: ex.desc || '' })])]);
         grid.appendChild(card);
-        api.example(ex.file).then(function (p) {
-          var host = el('div', { class: 'thumb-host' });
-          thumb.appendChild(host);
-          var c = new R.Composition(p, { container: host, editor: true });
-          var w = thumb.clientWidth || 320, h = thumb.clientHeight || 180;
-          c.fitTo(w, h);
-          c.stage.classList.add('solid');
-          c.seek(ex.thumbFrame != null ? ex.thumbFrame : c.holdFrame());
-        }).catch(function () { thumb.appendChild(el('span', { class: 'hint', text: 'sem pré-visualização' })); });
       });
     }).catch(E().showError);
   }

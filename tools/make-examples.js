@@ -2,6 +2,7 @@
 /*
  * Gera os projetos de exemplo (examples/*.json) e o índice da galeria (examples/index.json).
  *   node tools/make-examples.js
+ *   python tools/make-thumbs.py      (miniaturas da galeria)
  * Os desenhos são originais do KEYFILL PLAY.
  */
 'use strict';
@@ -267,5 +268,5 @@ for (const ex of EXAMPLES) {
   const p = ex.make();
   fs.writeFileSync(path.join(OUT, ex.file), JSON.stringify(p, null, 2) + '\n');
 }
-fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(EXAMPLES.map(({ make, ...rest }) => rest), null, 2) + '\n');
+fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(EXAMPLES.map(({ make, ...rest }) => Object.assign(rest, { thumb: 'thumbs/' + rest.file.replace(/\.json$/, '.jpg') })), null, 2) + '\n');
 console.log('Exemplos gerados:', EXAMPLES.length);
