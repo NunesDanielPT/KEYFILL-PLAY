@@ -8,19 +8,21 @@
   <script src="theme.js"></script>
 </head>
 <body>
-  <header class="topbar">
+  <nav class="menubar">
     <div class="brand"><img src="../assets/icon.png" alt=""><span>KEYFILL</span><b>PLAY</b></div>
-    <div class="modes">
-      <button data-mode="create" class="on" title="Desenhar e animar grafismos">CRIAR</button>
-      <button data-mode="operate" title="Pôr grafismos no ar (HDMI, NDI, DeckLink)">OPERAR</button>
+    <div id="menus" class="menus"></div>
+    <div class="tb-spacer"></div>
+    <button id="update-badge" class="update-badge hidden" title="Há uma versão nova do KEYFILL PLAY"></button>
+    <div class="themes" title="Tema da interface">
+      <button class="t-dark" data-theme-set="dark" title="Tema escuro"></button>
+      <button class="t-medium" data-theme-set="medium" title="Tema médio"></button>
+      <button class="t-light" data-theme-set="light" title="Tema claro"></button>
     </div>
-    <div class="tb-group create-only">
-      <button data-cmd="new" title="Novo projeto (Ctrl+N)">Novo</button>
-      <button data-cmd="open" title="Abrir projeto (Ctrl+O)">Abrir</button>
-      <button data-cmd="save" title="Guardar (Ctrl+S)">Guardar</button>
-      <button data-cmd="saveAs" title="Guardar como (Ctrl+Shift+S)">Guardar como</button>
-      <button data-cmd="example" title="Abrir o exemplo de lower third">Exemplo</button>
-      <button data-cmd="import" title="Importar GT Title do vMix ou PSD (Ctrl+I)">Importar</button>
+  </nav>
+  <header class="topbar">
+    <div class="modes">
+      <button data-mode="create" class="on" title="Desenhar e animar grafismos (Ctrl+1)">CRIAR</button>
+      <button data-mode="operate" title="Pôr grafismos no ar: HDMI, NDI, DeckLink (Ctrl+2)">OPERAR</button>
     </div>
     <div class="tb-group tools create-only">
       <button data-cmd="addText" title="Texto (T)"><i class="ic ic-text"></i>Texto</button>
@@ -28,17 +30,13 @@
       <button data-cmd="addEllipse" title="Elipse (E)"><i class="ic ic-ellipse"></i>Elipse</button>
       <button data-cmd="addImage" title="Imagem (I)"><i class="ic ic-image"></i>Imagem</button>
     </div>
-    <div class="tb-spacer"></div>
-    <div class="themes" title="Tema da interface">
-      <button class="t-dark" data-theme-set="dark" title="Tema escuro"></button>
-      <button class="t-medium" data-theme-set="medium" title="Tema médio"></button>
-      <button class="t-light" data-theme-set="light" title="Tema claro"></button>
-    </div>
     <div class="tb-group create-only">
       <button data-cmd="undo" title="Desfazer (Ctrl+Z)">↶</button>
       <button data-cmd="redo" title="Refazer (Ctrl+Y)">↷</button>
     </div>
+    <div class="tb-spacer"></div>
     <div class="tb-group create-only">
+      <button data-cmd="import" title="Importar GT Title do vMix ou PSD (Ctrl+I)">Importar</button>
       <button class="accent-outline" data-cmd="preview" title="Testar como no playout (F5)">Testar</button>
       <button class="accent" data-cmd="export" title="Exportar para CasparCG, vMix, OBS, SPX, OGraf ou PNG (Ctrl+E)">Exportar</button>
     </div>
@@ -163,5 +161,6 @@
   <script src="editor.js"></script>
   <script src="io.js"></script>
   <script src="operate.js"></script>
+  <script src="menu.js"></script>
 </body>
 </html>

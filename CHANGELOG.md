@@ -1,5 +1,13 @@
 # KEYFILL PLAY — novidades
 
+## 0.3.0
+
+- **Barra de menus** como no Photoshop: Ficheiro, Editar, Ver, Animação, Operar e Ajuda, com os atalhos ao lado de cada comando
+- **Definições** (Ficheiro › Definições, Ctrl+,): tema, modo ao abrir, reabrir o último projeto, guardar sozinho; saída principal e saídas que ligam sozinhas ao abrir o Operar; placa DeckLink, formato e key por defeito; nome, resolução e fps NDI por defeito; prioridade do processador (de Baixa a Alta, também para as saídas); aceleração por hardware; tamanho e fps de projetos novos; atualizações
+- **Atualização automática**: procura versão nova ao arrancar, descarrega com progresso, instala em silêncio e volta a abrir a app
+- **Sobre o KEYFILL PLAY** (Ajuda) e lista de **atalhos de teclado**
+- Limpar tudo no Operar pede confirmação (pode desligar-se nas Definições)
+
 ## 0.2.1
 
 - Instalação com os ficheiros da app soltos (sem arquivo asar), para o importador de PSD carregar sempre

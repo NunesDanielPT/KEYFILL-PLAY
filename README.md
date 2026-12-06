@@ -14,7 +14,7 @@ Criado por / Created by **Daniel Nunes** — [github.com/NunesDanielPT](https://
 
 Instala pelo **ShowKit** ou descarrega o `KEYFILL-PLAY-Setup-x.y.z.exe` da [última release](https://github.com/NunesDanielPT/KEYFILL-PLAY/releases/latest) (Windows 10/11, 64 bits).
 
-## O que já faz (0.2)
+## O que já faz (0.3)
 
 - **Camadas**: texto, retângulo, elipse e imagem (PNG, JPG, SVG, GIF, WebP embutidas no projeto)
 - **Animação** com keyframes em posição, tamanho, rotação, escala, opacidade, cores, desfoque, sombra, cantos, contorno, tamanho e espaçamento do texto
@@ -29,6 +29,7 @@ Instala pelo **ShowKit** ou descarrega o `KEYFILL-PLAY-Setup-x.y.z.exe` da [últ
 - **Importar** títulos do vMix GT Designer (`.gtzip`, `.gtxml`) e ficheiros do Photoshop (`.psd`)
 - **Exportar** para HTML (CasparCG, vMix, OBS), SPX Graphics, OGraf (EBU), PNG e JSON
 - **Modo Operar** com alinhamento, preview/programa e saídas para o ar: **HDMI**, **NDI** e **Blackmagic DeckLink**
+- **Barra de menus** ao estilo do Photoshop, **Definições** (tema, saídas e placas por defeito, prioridade do processador, aceleração por hardware, projetos novos) e **atualização automática** pelas releases do GitHub
 
 ## Operar (pôr no ar)
 
@@ -96,6 +97,9 @@ Referência completa em [docs/API.md](docs/API.md).
 | Ctrl+S · Ctrl+Shift+S · Ctrl+O · Ctrl+N | Guardar · guardar como · abrir · novo |
 | Ctrl+E · F5 | Exportar HTML · testar |
 | Ctrl + roda do rato na timeline | Zoom |
+| Ctrl+, | Definições |
+| Ctrl+1 · Ctrl+2 | Modo Criar · Operar |
+| F11 | Ecrã inteiro |
 
 ## Roadmap
 

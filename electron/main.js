@@ -8,6 +8,8 @@ const path = require('path');
 const kfp = require('../src/core/kfp');
 const exporter = require('../src/core/exporter');
 const { OutputManager, DECKLINK_MODES } = require('./outputs');
+const { Settings } = require('./settings');
+const updater = require('./updater');
 
 const ROOT = path.join(__dirname, '..');
 const RUNTIME_FILE = path.join(ROOT, 'runtime', 'keyfill-runtime.js');
@@ -15,6 +17,17 @@ let win = null;
 let dirty = false;
 let pendingOpen = null;
 let outputs = null;
+let updateFile = null;
+const settings = new Settings(path.join(app.getPath('userData'), 'settings.json'));
+if (!settings.get().performance.hardwareAcceleration) app.disableHardwareAcceleration();
+
+/** Prioridade do processador para todos os processos da app (e para os kfout das saídas). */
+function applyPriority() {
+  const pids = new Set([process.pid]);
+  try { app.getAppMetrics().forEach((m) => pids.add(m.pid)); } catch (e) { /* ignorar */ }
+  if (outputs) outputs.pids().forEach((p) => pids.add(p));
+  return settings.applyPriority([...pids]);
+}
 
 function fileFromArgv(argv) {
   return argv.slice(1).find((a) => /\.(kfp|json)$/i.test(a) && fs.existsSync(a)) || null;
@@ -45,7 +58,7 @@ function createWindow() {
   });
   win.on('closed', () => { if (outputs) outputs.stopAll(); app.quit(); });
   win.on('close', (e) => {
-    if (!dirty) return;
+    if (!dirty || !settings.get().general.confirmOnClose) return;
     const r = dialog.showMessageBoxSync(win, {
       type: 'question',
       buttons: ['Guardar', 'Não guardar', 'Cancelar'],
@@ -84,6 +97,8 @@ else {
       onStatus: (id, status) => { if (win && !win.isDestroyed()) win.webContents.send('out:status', { id, status }); }
     });
     createWindow();
+    applyPriority();
+    setInterval(applyPriority, 15000); // novas janelas e saídas também ficam com a prioridade escolhida
   });
   app.on('before-quit', () => { if (outputs) outputs.stopAll(); });
   app.on('window-all-closed', () => app.quit());
@@ -93,7 +108,39 @@ else {
 
 const KFP_FILTERS = [{ name: 'Projeto KEYFILL PLAY', extensions: ['kfp'] }, { name: 'Projeto JSON', extensions: ['json'] }];
 
-ipcMain.handle('app:info', () => ({ version: app.getVersion(), openFile: pendingOpen }));
+ipcMain.handle('app:info', () => ({
+  version: app.getVersion(), openFile: pendingOpen, packaged: app.isPackaged,
+  electron: process.versions.electron, chrome: process.versions.chrome, node: process.versions.node,
+  platform: process.platform + ' ' + require('os').release(), userData: app.getPath('userData')
+}));
+ipcMain.handle('settings:get', () => settings.get());
+ipcMain.handle('settings:set', (_e, partial) => {
+  const before = settings.get().performance.hardwareAcceleration;
+  const s = settings.set(partial);
+  const failed = applyPriority();
+  return { settings: s, restartNeeded: before !== s.performance.hardwareAcceleration, priorityFailed: failed.length > 0 };
+});
+ipcMain.handle('settings:reset', () => { const s = settings.reset(); applyPriority(); return s; });
+ipcMain.handle('app:relaunch', () => { dirty = false; app.relaunch(); app.quit(); });
+ipcMain.handle('app:quit', () => { if (win) win.close(); });
+ipcMain.handle('app:fullscreen', () => { if (win) win.setFullScreen(!win.isFullScreen()); return win ? win.isFullScreen() : false; });
+ipcMain.handle('app:devtools', () => { if (win) win.webContents.toggleDevTools(); });
+ipcMain.handle('app:open-folder', (_e, which) => { shell.openPath(which === 'logs' ? app.getPath('logs') : app.getPath('userData')); });
+
+ipcMain.handle('update:check', async () => {
+  if (!app.isPackaged) return { available: false, current: app.getVersion(), dev: true };
+  return updater.check();
+});
+ipcMain.handle('update:download', async (e, info) => {
+  updateFile = await updater.download(info, (got, total) => { if (!e.sender.isDestroyed()) e.sender.send('update:progress', { got, total }); });
+  return { file: updateFile };
+});
+ipcMain.handle('update:install', () => {
+  if (!updateFile) throw new Error('Ainda não há instalador descarregado.');
+  dirty = false;
+  if (outputs) outputs.stopAll();
+  updater.install(updateFile);
+});
 ipcMain.handle('app:runtime', () => fs.readFileSync(RUNTIME_FILE, 'utf8'));
 ipcMain.on('app:dirty', (_e, v) => {
   dirty = !!v;
@@ -112,13 +159,17 @@ ipcMain.handle('app:open-external', (_e, url) => {
 ipcMain.handle('project:example', () => kfp.load(path.join(ROOT, 'examples', 'lower-third.json')));
 
 ipcMain.handle('project:open', async (_e, file) => {
+  const remember = (r) => { if (r && r.path && /\.kfp$/i.test(r.path)) settings.set({ lastProject: r.path }); return r; };
+  return remember(await openProject(file));
+});
+async function openProject(file) {
   if (!file) {
     const r = await dialog.showOpenDialog(win, { title: 'Abrir projeto', filters: KFP_FILTERS, properties: ['openFile'] });
     if (r.canceled || !r.filePaths.length) return null;
     file = r.filePaths[0];
   }
   return { project: kfp.load(file), path: file };
-});
+}
 
 ipcMain.handle('project:save', async (_e, { project, file, saveAs }) => {
   if (!file || saveAs || !/\.kfp$/i.test(file)) {
@@ -131,6 +182,7 @@ ipcMain.handle('project:save', async (_e, { project, file, saveAs }) => {
     file = r.filePath;
   }
   kfp.save(file, project);
+  settings.set({ lastProject: file });
   return { path: file };
 });
 

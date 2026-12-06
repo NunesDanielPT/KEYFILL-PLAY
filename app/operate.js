@@ -56,12 +56,27 @@
       refreshPreview();
     });
     api.out.modes().then(function (m) { R.modes = m || {}; });
-    loadOutputs();
+    loadOutputs().then(autoStartOutputs);
     api.out.onStatus(function (s) {
       var o = R.outputs.filter(function (x) { return x.id === s.id; })[0];
       if (o) { o.status = s.status; renderOutputs(); }
       if (s.status && s.status.state === 'error') E().toast((o ? o.name + ': ' : '') + s.status.message, true);
     });
+  }
+
+  function settings() { return (window.KeyfillSettings && window.KeyfillSettings.get()) || null; }
+
+  /** Liga as saídas marcadas nas Definições (a principal primeiro). */
+  function autoStartOutputs() {
+    var st = settings();
+    if (!st || !api.isDesktop) return;
+    var ids = (st.operate.autoStartOutputs || []).slice();
+    if (st.operate.mainOutput && ids.indexOf(st.operate.mainOutput) > 0) { ids.splice(ids.indexOf(st.operate.mainOutput), 1); ids.unshift(st.operate.mainOutput); }
+    ids.reduce(function (p, id) {
+      var o = R.outputs.filter(function (x) { return x.id === id; })[0];
+      if (!o || (o.status && o.status.state === 'on')) return p;
+      return p.then(function () { return api.out.start(id).then(function (l) { if (l) { R.outputs = l; renderOutputs(); } }).catch(function (e) { E().toast(o.name + ': ' + e.message, true); }); });
+    }, Promise.resolve());
   }
 
   function loadOutputs() {
@@ -258,7 +273,12 @@
     send({ op: 'update', layer: it.layer, data: Object.assign({}, it.data) });
     E().toast('Atualizado no ar.');
   }
-  function clearAll() { send({ op: 'clear' }); R.onAir = {}; renderAll(); }
+  function clearAll() {
+    var st = settings();
+    if (!Object.keys(R.onAir).length) return;
+    if (st && st.operate.confirmClear && !window.confirm('Tirar tudo do ar de imediato?')) return;
+    send({ op: 'clear' }); R.onAir = {}; renderAll();
+  }
 
   /* ================================================================== */
   /* Saídas                                                              */
@@ -279,7 +299,8 @@
     R.outputs.forEach(function (o) {
       var st = (o.status && o.status.state) || 'off';
       var on = st === 'on' || st === 'starting' || st === 'warning';
-      box.appendChild(el('div', { class: 'out-row st-' + st }, [
+      var main = settings() && settings().operate.mainOutput === o.id;
+      box.appendChild(el('div', { class: 'out-row st-' + st + (main ? ' main' : '') }, [
         el('span', { class: 'dot', title: STATE_LABEL[st] }),
         el('div', { class: 'txt' }, [
           el('b', { text: o.name }),
@@ -319,7 +340,12 @@
 
   function editOutput(o) {
     var isNew = !o;
-    var d = o ? P.clone(o) : { id: P.uid('o'), name: 'Saída ' + (R.outputs.length + 1), type: 'screen', signal: 'fill' };
+    var D = (settings() || {}).outputDefaults || {};
+    var d = o ? P.clone(o) : {
+      id: P.uid('o'), name: 'Saída ' + (R.outputs.length + 1), type: 'screen', signal: D.screenSignal || 'fill',
+      ndiName: D.ndiName, resolution: D.ndiResolution, fps: D.ndiFps,
+      device: D.decklinkDevice || 0, mode: D.decklinkMode || '1080i50', keyer: D.decklinkKeyer || 'external'
+    };
     delete d.status;
     Promise.all([api.out.displays(), api.out.devices()]).then(function (res) {
       R.displays = res[0] || [];
@@ -445,6 +471,7 @@
       if (p && E().loadProject(P.clone(p))) setMode('create');
     },
     take: take, next: next, stop: stop, update: update, clearAll: clearAll,
+    addOutput: function () { editOutput(null); },
     toggleAdvance: function () { R.advance = !R.advance; $('#op-advance').classList.toggle('on', R.advance); }
   };
 
@@ -489,5 +516,5 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-  window.KeyfillOperate = { setMode: setMode, state: R, send: send };
+  window.KeyfillOperate = { setMode: setMode, state: R, send: send, cmd: cmd, anyOnAir: function () { return Object.keys(R.onAir).length > 0; } };
 })();

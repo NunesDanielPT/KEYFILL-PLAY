@@ -249,6 +249,11 @@ class OutputManager {
     return this.list();
   }
 
+  /** PIDs dos kfout.exe a correr (para a prioridade do processador). */
+  pids() {
+    return Object.values(this.running).map((r) => r.proc && r.proc.pid).filter(Boolean);
+  }
+
   stopAll() { Object.keys(this.running).forEach((id) => this.stop(id)); }
 
   /** Envia um comando a todas as janelas de programa e guarda o estado para sincronizar. */

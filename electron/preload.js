@@ -38,5 +38,21 @@ contextBridge.exposeInMainWorld('keyfill', {
     identify: (on) => ipcRenderer.invoke('out:identify', on),
     onStatus: (fn) => ipcRenderer.on('out:status', (_e, s) => fn(s))
   },
-  playout: (c) => ipcRenderer.send('playout:cmd', c)
+  playout: (c) => ipcRenderer.send('playout:cmd', c),
+  settings: {
+    get: () => ipcRenderer.invoke('settings:get'),
+    set: (s) => ipcRenderer.invoke('settings:set', s),
+    reset: () => ipcRenderer.invoke('settings:reset')
+  },
+  update: {
+    check: () => ipcRenderer.invoke('update:check'),
+    download: (info) => ipcRenderer.invoke('update:download', info),
+    install: () => ipcRenderer.invoke('update:install'),
+    onProgress: (fn) => ipcRenderer.on('update:progress', (_e, p) => fn(p))
+  },
+  relaunch: () => ipcRenderer.invoke('app:relaunch'),
+  quit: () => ipcRenderer.invoke('app:quit'),
+  fullscreen: () => ipcRenderer.invoke('app:fullscreen'),
+  devtools: () => ipcRenderer.invoke('app:devtools'),
+  openFolder: (which) => ipcRenderer.invoke('app:open-folder', which)
 });

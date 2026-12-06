@@ -87,6 +87,21 @@
       identify: function () { return Promise.resolve(); },
       onStatus: function () {}
     },
-    playout: function () {}
+    playout: function () {},
+    settings: (function () {
+      var DEF = { general: { theme: 'dark', startMode: 'create', reopenLast: false, autosaveMinutes: 0, confirmOnClose: true },
+        updates: { checkOnStart: false, autoDownload: false }, performance: { priority: 'normal', hardwareAcceleration: true },
+        projects: { width: 1920, height: 1080, fps: 50, duration: 200 },
+        operate: { advance: true, autoStartOutputs: [], mainOutput: '', confirmClear: true },
+        outputDefaults: { decklinkDevice: 0, decklinkMode: '1080i50', decklinkKeyer: 'external', ndiName: 'KEYFILL PLAY', ndiResolution: '1920x1080', ndiFps: '50', screenSignal: 'fill' },
+        lastProject: '' };
+      function load() { try { var s = JSON.parse(localStorage.getItem('keyfill.settings') || 'null'); return merge(DEF, s || {}); } catch (e) { return JSON.parse(JSON.stringify(DEF)); } }
+      function merge(a, b) { var o = JSON.parse(JSON.stringify(a)); for (var k in b) { if (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k]) && b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) o[k] = merge(o[k], b[k]); else o[k] = b[k]; } return o; }
+      return {
+        get: function () { return Promise.resolve(load()); },
+        set: function (p) { var s = merge(load(), p); try { localStorage.setItem('keyfill.settings', JSON.stringify(s)); } catch (e) { /* cheio */ } return Promise.resolve({ settings: s, restartNeeded: false }); },
+        reset: function () { localStorage.removeItem('keyfill.settings'); return Promise.resolve(load()); }
+      };
+    })()
   };
 })();

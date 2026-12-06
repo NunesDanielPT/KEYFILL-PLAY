@@ -962,7 +962,11 @@
   }
 
   var cmd = {
-    new: function () { if (confirmDiscard()) setProject(P.newProject(), null); },
+    new: function () {
+      if (!confirmDiscard()) return;
+      var st = window.KeyfillSettings && window.KeyfillSettings.get();
+      setProject(P.newProject(st ? st.projects : null), null);
+    },
     open: function () { openProject(); },
     save: function () { doSave(false); },
     saveAs: function () { doSave(true); },
@@ -1117,7 +1121,7 @@
       if (ctrl && k === 'n') { e.preventDefault(); return cmd.new(); }
       if (document.body.classList.contains('mode-operate')) return; // a operação tem os seus atalhos
       if (ctrl && k === 'e') { e.preventDefault(); return cmd.export(); }
-      if (ctrl && k === 'i') { e.preventDefault(); return cmd.import(); }
+      if (ctrl && k === 'i' && !e.shiftKey) { e.preventDefault(); return cmd.import(); }
       if (e.key === 'F5') { e.preventDefault(); return cmd.preview(); }
       if (typing) return;
       if (ctrl && k === 'z') { e.preventDefault(); return e.shiftKey ? cmd.redo() : cmd.undo(); }
@@ -1228,7 +1232,11 @@
     showError: showError,
     stop: stopPlayback,
     refit: function () { if (S.project) { fit(); renderTimeline(); } },
-    el: el
+    el: el,
+    cmd: cmd,
+    confirmDiscard: confirmDiscard,
+    openFile: function (f) { api.open(f).then(function (r) { if (r) setProject(r.project, r.path); }).catch(function () { /* o ficheiro já não existe */ }); },
+    autosave: function () { if (isDirty() && S.file && /\.kfp$/i.test(S.file) && !S.playing) doSave(false); }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

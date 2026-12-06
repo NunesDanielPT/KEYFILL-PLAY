@@ -15,6 +15,7 @@
     if (THEMES.indexOf(t) < 0) return;
     try { localStorage.setItem('keyfill.theme', t); } catch (e) { /* sem storage */ }
     apply(t);
+    if (window.KeyfillTheme && window.KeyfillTheme.onChange) window.KeyfillTheme.onChange(t);
   }
   apply(get());
   document.addEventListener('DOMContentLoaded', function () {
