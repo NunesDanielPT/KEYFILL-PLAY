@@ -334,9 +334,9 @@ kbd { font-family: Consolas, monospace; font-size: 12px; background: var(--input
 
 /* Galeria de exemplos */
 .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; }
-.ex-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; white-space: normal; }
+.ex-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; white-space: normal; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
 .ex-card:hover { border-color: var(--accent); }
-.thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #1a1a1a; }
+.thumb { position: relative; height: 0; padding-top: 56.25%; overflow: hidden; background: #1a1a1a; } /* 16:9 sem aspect-ratio (o Chromium do Electron ignora-o aqui) */
 .thumb .bg { position: absolute; inset: 0; background: linear-gradient(135deg, #2a3a55, #3d2b52 60%, #1d1d24); }
 .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumb-host { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, #25344f 0%, #3a2a52 55%, #17171d 100%); }

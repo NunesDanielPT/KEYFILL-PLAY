@@ -1,7 +1,7 @@
 {
   "name": "keyfill-play",
   "productName": "KEYFILL PLAY",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Editor e playout de grafismo HTML para TV e eventos: CasparCG, SPX, OGraf, vMix, OBS, HDMI, NDI e DeckLink.",
   "author": "Daniel Nunes",
   "license": "UNLICENSED",

@@ -1,5 +1,9 @@
 # KEYFILL PLAY — novidades
 
+## 0.4.2
+
+- Corrigido: na app instalada as imagens dos exemplos não apareciam na galeria (a caixa da miniatura ficava com altura zero)
+
 ## 0.4.1
 
 - Galeria de exemplos com imagem de cada cena; ao passar o rato por cima, a animação toca na miniatura

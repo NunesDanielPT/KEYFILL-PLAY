@@ -267,7 +267,7 @@
         ]);
         thumb.addEventListener('mouseenter', function () { preview(ex, thumb); });
         thumb.addEventListener('mouseleave', stopPreview);
-        var card = el('button', { class: 'ex-card', onclick: function () {
+        var card = el('div', { class: 'ex-card', role: 'button', tabindex: '0', onclick: function () {
           stopPreview();
           load(ex.file).then(function (p) { if (E().loadProject(P.clone(p))) { close(); E().toast('Exemplo aberto: ' + ex.title); } }).catch(E().showError);
         } }, [thumb, el('div', { class: 'ex-txt' }, [el('span', { class: 'ex-cat', text: ex.category || '' }), el('b', { text: ex.title }), el('span', { text: ex.desc || '' })])]);
