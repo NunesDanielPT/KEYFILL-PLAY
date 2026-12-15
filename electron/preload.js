@@ -21,6 +21,9 @@ contextBridge.exposeInMainWorld('keyfill', {
   pickFile: (title, filters) => ipcRenderer.invoke('file:pick', { title, filters }),
   exportFiles: (kind, suggested, files, filters) => ipcRenderer.invoke('export:files', { kind, suggested, files, filters }),
   exportPng: (html, frame, width, height, suggested) => ipcRenderer.invoke('export:png', { html, frame, width, height, suggested }),
+  exportVideo: (o) => ipcRenderer.invoke('export:video', o),
+  cancelVideo: () => ipcRenderer.invoke('export:video-cancel'),
+  onVideoProgress: (fn) => { const h = (_e, p) => fn(p); ipcRenderer.on('export:video-progress', h); return () => ipcRenderer.removeListener('export:video-progress', h); },
   rundown: {
     load: () => ipcRenderer.invoke('rundown:load'),
     save: (d) => ipcRenderer.invoke('rundown:save', d),

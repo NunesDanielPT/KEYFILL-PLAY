@@ -283,6 +283,9 @@ body.mode-operate .operate { display: grid; grid-row: 3 / 5; grid-template-colum
 .export { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .export-list { display: flex; flex-direction: column; gap: 6px; }
 .export-opts .row { grid-template-columns: 130px 1fr; }
+.vprog { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.vbar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
+.vbar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
 .skipped { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; max-height: 180px; overflow: auto; }
 .out-form .row { grid-template-columns: 110px 1fr; }
 

@@ -40,6 +40,16 @@ jobs:
       - name: Testes
         run: npm test
 
+      - name: ffmpeg (exportar vídeo)
+        shell: pwsh
+        run: |
+          $f = "node_modules\ffmpeg-static\ffmpeg.exe"
+          if (!(Test-Path $f)) { throw "ffmpeg.exe em falta" }
+          $enc = & $f -hide_banner -encoders | Out-String
+          foreach ($c in 'prores_ks','qtrle','libvpx-vp9','libx264') { if ($enc -notmatch $c) { throw "ffmpeg sem $c" } }
+          $flt = & $f -hide_banner -filters | Out-String
+          if ($flt -notmatch 'unpremultiply') { throw "ffmpeg sem unpremultiply" }
+
       - uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64

@@ -1,10 +1,11 @@
 /*
- * KEYFILL PLAY — importar (GT Title do vMix, PSD) e exportar (HTML, SPX, OGraf, PNG, JSON).
+ * KEYFILL PLAY — importar (GT Title do vMix, PSD) e exportar (HTML, SPX, OGraf, vídeo com alfa, PNG, JSON).
  */
 (function () {
   'use strict';
   var P = window.KeyfillProject;
   var X = window.KeyfillExporter;
+  var V = window.KeyfillVideo;
   var api = window.keyfill;
   var E = function () { return window.KeyfillEditor; };
   var el = function () { return E().el.apply(null, arguments); };
@@ -132,6 +133,7 @@
     { id: 'html', title: 'HTML · CasparCG, vMix, OBS', desc: 'Um único ficheiro .html com tudo dentro. Funciona no CasparCG (com GDD), no vMix (Web Browser) e no OBS (Browser source).' },
     { id: 'spx', title: 'SPX Graphics', desc: 'Pasta pronta a copiar para ASSETS/templates do SPX, com os campos e a camada de playout definidos.' },
     { id: 'ograf', title: 'OGraf (EBU)', desc: 'Pacote OGraf v1: manifesto .ograf.json e graphic.mjs. Para SPX, BBright, OGraf Devtool e outros sistemas compatíveis.' },
+    { id: 'video', title: 'Vídeo com transparência', desc: 'ProRes 4444, QuickTime Animation, WebM com alfa, sequência PNG ou Fill + Key separados. Com a animação toda, para vMix, CasparCG, ATEM, Resolume ou edição.' },
     { id: 'png', title: 'Imagem PNG', desc: 'O frame atual da timeline, com transparência. Útil para aprovar com o cliente ou para usar como still.' },
     { id: 'json', title: 'Projeto em JSON', desc: 'O projeto em texto (sem ZIP). Bom para guardar no Git ou enviar para outra pessoa abrir no KEYFILL PLAY.' }
   ];
@@ -145,6 +147,8 @@
     body.appendChild(list);
     body.appendChild(opts);
     var spx = { playserver: 'OVERLAY', playchannel: 1, playlayer: 7, uicolor: 7 };
+    var vid = { format: 'prores', mode: 'full', hold: 5, batchOn: false, batch: '', data: {} };
+    P.fieldsOf(p).forEach(function (f) { if (f.type !== 'image') vid.data[f.key] = f.default; });
 
     function renderList() {
       list.innerHTML = '';
@@ -183,10 +187,85 @@
           '<b>OBS:</b> Browser source (ficheiro local) ' + p.width + '×' + p.height + '.' }));
       } else if (sel === 'ograf') {
         opts.appendChild(el('div', { class: 'hint', html: 'Cria uma pasta com <code>' + X.safeFileName(p.name).toLowerCase() + '.ograf.json</code> e <code>graphic.mjs</code>. Passos: ' + X.stepCount(p) + '. Os campos vão no <code>schema</code> do manifesto.' }));
+      } else if (sel === 'video') {
+        renderVideoOpts(fields);
       } else if (sel === 'png') {
         opts.appendChild(el('div', { class: 'hint', html: 'Frame <b>' + E().getFrame() + '</b> (muda o frame na timeline antes de exportar), ' + p.width + '×' + p.height + ', com transparência.' + (api.isDesktop ? '' : '<br><span style="color:var(--danger)">Só disponível na app instalada.</span>') }));
       }
       opts.appendChild(el('div', { class: 'btn-row' }, [el('button', { class: 'accent', text: 'Exportar', onclick: run })]));
+    }
+
+    function renderVideoOpts(fields) {
+      var fmtSel = el('select', {}, V.FORMATS.map(function (f) { return el('option', { value: f.id, text: f.title, selected: f.id === vid.format ? '' : null }); }));
+      fmtSel.value = vid.format;
+      fmtSel.addEventListener('change', function () { vid.format = fmtSel.value; renderOpts(); });
+      opts.appendChild(row('Formato', fmtSel));
+      opts.appendChild(el('div', { class: 'hint', text: V.formatById(vid.format).desc }));
+      var modeSel = el('select', {}, V.MODES.map(function (m) { return el('option', { value: m.id, text: m.title }); }));
+      modeSel.value = vid.mode;
+      modeSel.addEventListener('change', function () { vid.mode = modeSel.value; renderOpts(); });
+      opts.appendChild(row('O que exportar', modeSel));
+      if (vid.mode !== 'timeline') {
+        var hold = el('input', { type: 'number', value: vid.hold, min: 0, max: 3600, step: 0.5 });
+        hold.addEventListener('change', function () { vid.hold = Math.max(0, Number(hold.value) || 0); renderOpts(); });
+        opts.appendChild(row('Tempo no ar (s)', hold));
+      }
+      var plan = V.framePlan(p, vid.mode, vid.hold);
+      opts.appendChild(el('div', { class: 'hint', html: 'Duração: <b>' + (plan.length / p.fps).toFixed(2) + ' s</b> (' + plan.length + ' frames) · ' + p.width + '×' + p.height + ' · ' + p.fps + ' fps' +
+        (vid.mode !== 'timeline' ? ' · fica parado no frame ' + V.holdFrame(p) + (V.outroFrame(p) == null ? ' (sem Outro marcado: sai ao contrário)' : '') : '') }));
+      var textFields = fields.filter(function (f) { return f.type !== 'image'; });
+      if (textFields.length) {
+        var batchChk = el('input', { type: 'checkbox' });
+        batchChk.checked = vid.batchOn;
+        batchChk.addEventListener('change', function () { vid.batchOn = batchChk.checked; renderOpts(); });
+        opts.appendChild(el('label', { class: 'hint', style: 'display:flex;gap:8px;align-items:center;cursor:pointer' }, [batchChk, el('span', { text: 'Um vídeo por pessoa (lista)' })]));
+        if (vid.batchOn) {
+          var ta = el('textarea', { rows: 6, placeholder: textFields.map(function (f) { return f.label; }).join(' ; ') + '\n' + textFields.map(function (f) { return f.default; }).join(' ; ') });
+          ta.value = vid.batch;
+          ta.style.width = '100%';
+          ta.addEventListener('input', function () { vid.batch = ta.value; cnt.textContent = V.parseBatch(vid.batch, textFields).length + ' vídeo(s)'; });
+          opts.appendChild(ta);
+          var cnt = el('b', { text: V.parseBatch(vid.batch, textFields).length + ' vídeo(s)' });
+          opts.appendChild(el('div', { class: 'hint' }, [cnt, el('span', { html: ' · uma pessoa por linha, valores separados por <code>;</code> pela ordem: ' + textFields.map(function (f) { return '<code>' + f.label + '</code>'; }).join(' ; ') + '. Podes colar do Excel.' })]));
+        } else {
+          textFields.forEach(function (f) {
+            var i = el(f.type === 'textarea' ? 'textarea' : 'input', { type: 'text' });
+            i.value = vid.data[f.key] == null ? '' : vid.data[f.key];
+            i.addEventListener('input', function () { vid.data[f.key] = i.value; });
+            opts.appendChild(row(f.label, i));
+          });
+        }
+      }
+      if (!api.isDesktop) opts.appendChild(el('div', { class: 'hint', html: '<span style="color:var(--danger)">Só disponível na app instalada.</span>' }));
+    }
+
+    /** Exporta o vídeo e mostra o progresso no lugar das opções. */
+    function runVideo(name, rt) {
+      if (!api.isDesktop || !api.exportVideo) throw new Error('A exportação de vídeo só funciona na app instalada.');
+      var textFields = P.fieldsOf(p).filter(function (f) { return f.type !== 'image'; });
+      var batch = null;
+      if (vid.batchOn) {
+        batch = V.parseBatch(vid.batch, textFields);
+        if (!batch.length) throw new Error('A lista está vazia: escreve uma pessoa por linha.');
+      }
+      var bar = el('div', { class: 'vbar' }, [el('i')]);
+      var txt = el('div', { class: 'hint', text: 'A preparar…' });
+      var cancelBtn = el('button', { text: 'Cancelar', onclick: function () { cancelBtn.disabled = true; txt.textContent = 'A cancelar…'; api.cancelVideo(); } });
+      var prog = el('div', { class: 'vprog' }, [el('b', { text: V.formatById(vid.format).title }), bar, txt, el('div', { class: 'btn-row' }, [cancelBtn])]);
+      list.style.pointerEvents = 'none';
+      list.style.opacity = '0.5';
+      opts.innerHTML = '';
+      opts.appendChild(prog);
+      var off = api.onVideoProgress(function (pr) {
+        bar.firstChild.style.width = (100 * pr.done / pr.total).toFixed(1) + '%';
+        txt.textContent = (pr.jobs > 1 ? 'Vídeo ' + pr.job + ' de ' + pr.jobs + ' (' + pr.name + ') · ' : '') +
+          'frame ' + pr.done + ' de ' + pr.total + (pr.eta > 0 ? ' · faltam ~' + pr.eta + ' s' : '');
+      });
+      var restore = function () { off(); list.style.pointerEvents = ''; list.style.opacity = ''; };
+      return api.exportVideo({
+        html: X.buildTemplateHtml(p, rt), project: P.clone(p), format: vid.format, mode: vid.mode, holdSeconds: vid.hold,
+        suggested: name, batch: batch, data: vid.data
+      }).then(function (r) { restore(); if (!r) renderOpts(); return r; }, function (err) { restore(); renderOpts(); throw err; });
     }
 
     var close;
@@ -197,6 +276,7 @@
         if (sel === 'spx') return writeFiles('folder', name, [{ name: name + '.html', data: X.buildTemplateHtml(p, rt, { spx: spx }) }]);
         if (sel === 'ograf') return writeFiles('folder', name, X.buildOgraf(p, rt));
         if (sel === 'json') return writeFiles('file', name + '.json', [{ name: name + '.json', data: JSON.stringify(p, null, 2) }], [{ name: 'Projeto JSON', extensions: ['json'] }]);
+        if (sel === 'video') return runVideo(name, rt);
         if (sel === 'png') {
           if (!api.isDesktop) throw new Error('A exportação PNG só funciona na app instalada.');
           return api.exportPng(X.buildTemplateHtml(p, rt), E().getFrame(), p.width, p.height, name + '-frame' + E().getFrame() + '.png');
@@ -205,6 +285,7 @@
         if (!r) return;
         close();
         E().toast('Exportado: ' + r.path);
+        if (sel === 'video' && api.reveal) api.reveal(r.paths ? r.paths[0] : r.path);
       }).catch(E().showError);
     }
 

@@ -10,6 +10,8 @@ const exporter = require('../src/core/exporter');
 const { OutputManager, DECKLINK_MODES } = require('./outputs');
 const { Settings } = require('./settings');
 const updater = require('./updater');
+const { VideoExport } = require('./video-export');
+const V = require('../src/core/video');
 
 const ROOT = path.join(__dirname, '..');
 const RUNTIME_FILE = path.join(ROOT, 'runtime', 'keyfill-runtime.js');
@@ -283,6 +285,44 @@ ipcMain.handle('export:png', async (_e, { html, frame, width, height, suggested 
     fs.unlink(tmp, () => {});
   }
 });
+
+/** Vídeo com transparência: um ficheiro, ou um por pessoa (lista). */
+let videoJob = null;
+ipcMain.handle('export:video', async (e, { html, project, format, mode, holdSeconds, suggested, batch, data }) => {
+  if (videoJob) throw new Error('Já está uma exportação de vídeo a correr.');
+  const fmt = V.formatById(format);
+  let jobs;
+  if (batch && batch.length) {
+    const r = await dialog.showOpenDialog(win, { title: 'Escolhe a pasta para os ' + batch.length + ' vídeos', properties: ['openDirectory', 'createDirectory'] });
+    if (r.canceled || !r.filePaths.length) return null;
+    const dir = r.filePaths[0];
+    jobs = batch.map((b) => ({ base: path.join(dir, V.safeName(suggested + ' - ' + b.name)), data: b.data }));
+  } else if (fmt.folder) {
+    const r = await dialog.showOpenDialog(win, { title: 'Escolhe onde criar a pasta "' + suggested + '"', properties: ['openDirectory', 'createDirectory'] });
+    if (r.canceled || !r.filePaths.length) return null;
+    jobs = [{ base: path.join(r.filePaths[0], V.safeName(suggested)), data: data || {} }];
+  } else {
+    const r = await dialog.showSaveDialog(win, {
+      title: 'Exportar vídeo', defaultPath: suggested + (fmt.pair ? '.mp4' : '.' + fmt.ext),
+      filters: [{ name: fmt.title, extensions: [fmt.ext] }]
+    });
+    if (r.canceled || !r.filePath) return null;
+    let base = r.filePath.replace(/\.[^.\\/]+$/, '');
+    if (fmt.pair) base = base.replace(/_(FILL|KEY)$/i, '');
+    jobs = [{ base, data: data || {} }];
+  }
+  videoJob = new VideoExport();
+  try {
+    const res = await videoJob.run({
+      html, project, format, mode, holdSeconds, jobs,
+      onProgress: (p) => { if (!e.sender.isDestroyed()) e.sender.send('export:video-progress', p); }
+    });
+    return { path: res.paths.length === 1 ? res.paths[0] : path.dirname(res.paths[0]), paths: res.paths, seconds: res.seconds };
+  } finally {
+    videoJob = null;
+  }
+});
+ipcMain.handle('export:video-cancel', () => { if (videoJob) videoJob.cancel(); return true; });
 
 /* ------------------------------------------------------------------ */
 /* Operação: alinhamento, programa e saídas                            */

@@ -1,5 +1,18 @@
 # KEYFILL PLAY — novidades
 
+## 0.6.0
+
+- **Exportar vídeo com transparência** (Exportar › Vídeo com transparência), com a animação completa:
+  - **ProRes 4444** com alfa (.mov): vMix, CasparCG, Premiere, DaVinci, Resolume, Millumin
+  - **QuickTime Animation** (.mov), sem perdas
+  - **WebM VP9** com alfa: OBS e páginas web
+  - **Sequência PNG** com transparência (uma pasta)
+  - **Fill + Key** separados (dois .mp4): mesas ATEM, media players e key externo
+- Escolhe o que exportar: entrada + tempo no ar + saída, só a entrada, só a saída ou a timeline inteira. Os textos com rolagem continuam a andar durante o tempo no ar
+- **Um vídeo por pessoa**: cola uma lista (uma linha por pessoa, `Nome ; Cargo`, também do Excel) e sai um ficheiro para cada uma
+- Barra de progresso com tempo restante e botão Cancelar; no fim abre a pasta do ficheiro
+- O ffmpeg vem incluído na instalação
+
 ## 0.5.0
 
 - **Rolagem de texto** nas caixas de texto (inspetor › Rolagem): para a esquerda, direita, cima ou baixo, com velocidade em px/s e espaço entre repetições. O texto entra pela borda, repete sem cortes e continua a andar enquanto está no ar (mesmo parado no Outro) até ao Stop — rodapés e créditos sem keyframes
