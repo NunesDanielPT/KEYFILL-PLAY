@@ -180,7 +180,64 @@
     return rows;
   }
 
+  /**
+   * Texto colado do Excel ou de um CSV -> linhas de células. Deteta o separador (tab, ; ou ,)
+   * e aceita aspas à maneira do CSV ("Silva, Ana" fica numa célula só).
+   */
+  function parseTable(text) {
+    text = String(text || '').replace(/^\ufeff/, '');
+    var first = text.split(/\r?\n/)[0] || '';
+    var sep = first.indexOf('\t') >= 0 ? '\t' : first.indexOf(';') >= 0 ? ';' : ',';
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (q) {
+        if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += ch;
+      } else if (ch === '"' && cell === '') q = true;
+      else if (ch === sep) { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        row.push(cell); rows.push(row); row = []; cell = '';
+      } else cell += ch;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows.map(function (r) { return r.map(function (c) { return c.trim(); }); })
+      .filter(function (r) { return r.some(function (c) { return c !== ''; }); });
+  }
+
+  /** Se a 1.ª linha tem os nomes dos campos (Nome, Cargo…) é um cabeçalho: tira-se. */
+  function dropHeader(rows, fields) {
+    if (!rows.length) return rows;
+    var norm = function (s) { return String(s || '').toLowerCase().replace(/^_/, '').trim(); };
+    var names = {};
+    fields.forEach(function (f) { names[norm(f.label)] = 1; names[norm(f.key)] = 1; });
+    var hits = rows[0].filter(function (c) { return names[norm(c)]; }).length;
+    return hits && hits >= Math.min(rows[0].length, fields.length) / 2 ? rows.slice(1) : rows;
+  }
+
+  /** Linhas da tabela ({ on, values }) -> trabalhos [{ name, data }]; salta as desligadas e as vazias. */
+  function rowsToBatch(rows, fields) {
+    var used = {};
+    var out = [];
+    (rows || []).forEach(function (r) {
+      if (!r || r.on === false) return;
+      var v = r.values || {};
+      var data = {};
+      var any = false;
+      fields.forEach(function (f) { var x = v[f.key]; if (x != null && String(x).trim() !== '') { data[f.key] = String(x).trim(); any = true; } });
+      if (!any) return;
+      var name = safeName(data[fields[0].key] || fields.map(function (f) { return data[f.key]; }).filter(Boolean)[0]);
+      var nm = name, i = 2;
+      while (used[nm.toLowerCase()]) nm = name + ' (' + (i++) + ')';
+      used[nm.toLowerCase()] = true;
+      out.push({ name: nm, data: data });
+    });
+    return out;
+  }
+
   return {
+    parseTable: parseTable, dropHeader: dropHeader, rowsToBatch: rowsToBatch,
     FORMATS: FORMATS, MODES: MODES, formatById: formatById,
     outroFrame: outroFrame, holdFrame: holdFrame, framePlan: framePlan,
     ffmpegArgs: ffmpegArgs, outputPaths: outputPaths, expandJobs: expandJobs, planLength: planLength, parseBatch: parseBatch, safeName: safeName

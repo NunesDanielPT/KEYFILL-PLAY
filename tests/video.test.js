@@ -62,3 +62,20 @@ test('entrada e saída em 2 ficheiros: a saída começa no frame onde a entrada 
   assert.equal(V.planLength(p, 'split', 5), a.length + b.length);
   assert.equal(V.expandJobs([{ base: 'x' }], 'full', 3)[0].hold, 3);
 });
+
+test('tabela: colar do Excel, CSV com aspas, cabeçalho e linhas desligadas', () => {
+  assert.deepEqual(V.parseTable('Ana Silva\tMinistra\r\nRui Sá\tPresidente\r\n'), [['Ana Silva', 'Ministra'], ['Rui Sá', 'Presidente']]);
+  assert.deepEqual(V.parseTable('Nome,Cargo\n"Silva, Ana","Diretora ""geral"""\n'), [['Nome', 'Cargo'], ['Silva, Ana', 'Diretora "geral"']]);
+  assert.deepEqual(V.parseTable('Ana;Ministra\n\nRui;Presidente'), [['Ana', 'Ministra'], ['Rui', 'Presidente']]);
+  const fields = [{ key: '_nome', label: 'Nome' }, { key: '_cargo', label: 'Cargo' }];
+  assert.equal(V.dropHeader([['Nome', 'Cargo'], ['Ana', 'X']], fields).length, 1);
+  assert.equal(V.dropHeader([['Ana', 'X']], fields).length, 1);
+  const b = V.rowsToBatch([
+    { on: true, values: { _nome: 'Ana', _cargo: 'Ministra' } },
+    { on: false, values: { _nome: 'Rui' } },
+    { on: true, values: {} },
+    { on: true, values: { _nome: 'Ana', _cargo: 'Outra' } }
+  ], fields);
+  assert.deepEqual(b.map((x) => x.name), ['Ana', 'Ana (2)']);
+  assert.deepEqual(b[0].data, { _nome: 'Ana', _cargo: 'Ministra' });
+});

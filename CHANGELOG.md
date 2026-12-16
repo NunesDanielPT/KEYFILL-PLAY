@@ -1,5 +1,11 @@
 # KEYFILL PLAY — novidades
 
+## 0.7.0
+
+- Exportar vídeo: **tabela de pessoas** com uma coluna por campo (ex.: Nome e Cargo). Escreve à mão ou copia as colunas do Excel e cola na 1.ª célula: as linhas são criadas sozinhas (o cabeçalho é ignorado). Também **Importar CSV**
+- Cada linha tem uma caixa para a incluir ou não; a contagem mostra quantos vídeos (e ficheiros) vão sair. Um clique em Exportar faz todos
+- A tabela fica gravada no projeto (.kfp)
+
 ## 0.6.2
 
 - Corrigido: no Windows a exportação de vídeo podia parar logo com "Frame com tamanho inesperado (0×0)". Os desenhos vazios que o Windows entrega ao arrancar são agora ignorados

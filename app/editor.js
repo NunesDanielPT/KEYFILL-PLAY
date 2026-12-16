@@ -1233,6 +1233,7 @@
   /** API usada pelos outros módulos (importar/exportar, operação). */
   window.KeyfillEditor = {
     getProject: function () { return S.project; },
+    commit: function () { commit(); },
     getFrame: function () { return S.frame; },
     loadProject: function (p) { if (!confirmDiscard()) return false; setProject(p, null); S.saved = ''; updateDirty(); return true; },
     runtime: ensureRuntime,

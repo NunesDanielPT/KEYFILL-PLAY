@@ -283,6 +283,18 @@ body.mode-operate .operate { display: grid; grid-row: 3 / 5; grid-template-colum
 .export { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .export-list { display: flex; flex-direction: column; gap: 6px; }
 .export-opts .row { grid-template-columns: 130px 1fr; }
+.vlist { display: flex; flex-direction: column; gap: 8px; }
+.vtools { align-items: center; }
+.vtools .sp { flex: 1; }
+.vtable-wrap { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+.vtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.vtable th { position: sticky; top: 0; background: var(--panel-2, var(--panel)); text-align: left; font-weight: 600; padding: 6px; border-bottom: 1px solid var(--line); z-index: 1; }
+.vtable td { padding: 2px 3px; border-bottom: 1px solid var(--line); }
+.vtable td input[type=text] { width: 100%; min-width: 120px; box-sizing: border-box; }
+.vtable .c-on { width: 26px; text-align: center; }
+.vtable .c-n { width: 28px; color: var(--muted, #888); text-align: right; padding-right: 6px; }
+.vtable .c-x { width: 30px; }
+.vtable tr.off td input[type=text] { opacity: .4; }
 .vprog { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
 .vbar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; }
 .vbar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
@@ -352,3 +364,6 @@ kbd { font-family: Consolas, monospace; font-size: 12px; background: var(--input
 .ex-txt .ex-cat { color: var(--accent-2); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
 .layers li.empty-hint a { color: var(--accent-2); }
 .layers li.empty-hint { display: block; color: var(--muted); font-size: 12px; cursor: default; white-space: normal; line-height: 1.5; }
+/* exportar com tabela de pessoas: janela mais larga e a lista de formatos mais estreita */
+.dialog-box:has(.vlist) { width: 1180px !important; }
+.export:has(.vlist) { grid-template-columns: 300px 1fr; }

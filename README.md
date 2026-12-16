@@ -64,7 +64,7 @@ O alinhamento grava-se sozinho; **Guardar…** e **Abrir…** usam ficheiros `.k
 | **vMix** | Input **Web Browser** com o caminho do ficheiro e `?autoplay=1&_nome=Ana`. |
 | **OBS** | **Browser source** (ficheiro local), 1920×1080, com `?autoplay=1&_nome=Ana`. |
 | **OGraf** | Exporta como **OGraf (EBU)**: pasta com `<nome>.ograf.json` e `graphic.mjs`, para sistemas compatíveis (SPX, OGraf Devtool…). |
-| **Vídeo** | Exportar › **Vídeo com transparência**. ProRes 4444 (.mov) para vMix, CasparCG, edição e media servers; QuickTime Animation (.mov) sem perdas; WebM VP9 com alfa; sequência PNG; ou **Fill + Key** em dois .mp4 para mesas ATEM e key externo. Escolhe entrada + tempo no ar + saída (ou só entrada, só saída, timeline inteira) e, se quiseres, **um vídeo por pessoa** colando uma lista `Nome ; Cargo`. Cada frame é desenhado exatamente, sem depender da velocidade do PC. |
+| **Vídeo** | Exportar › **Vídeo com transparência**. ProRes 4444 (.mov) para vMix, CasparCG, edição e media servers; QuickTime Animation (.mov) sem perdas; WebM VP9 com alfa; sequência PNG; ou **Fill + Key** em dois .mp4 para mesas ATEM e key externo. Escolhe entrada + tempo no ar + saída (ou só entrada, só saída, timeline inteira) e, se quiseres, **um vídeo por pessoa** a partir de uma tabela (uma coluna por campo; cola do Excel ou importa CSV; fica gravada no projeto). Cada frame é desenhado exatamente, sem depender da velocidade do PC. |
 
 O template expõe as funções globais `play()`, `next()`, `stop()` e `update(dados)`. `update` aceita JSON (`{"_nome":"Ana"}`), um objeto ou o XML do CasparCG.
 

@@ -147,7 +147,7 @@
     body.appendChild(list);
     body.appendChild(opts);
     var spx = { playserver: 'OVERLAY', playchannel: 1, playlayer: 7, uicolor: 7 };
-    var vid = { format: 'prores', mode: 'full', hold: 5, batchOn: false, batch: '', data: {} };
+    var vid = { format: 'prores', mode: 'full', hold: 5, batchOn: !!(p.dataList && p.dataList.rows && p.dataList.rows.length > 1), data: {} };
     P.fieldsOf(p).forEach(function (f) { if (f.type !== 'image') vid.data[f.key] = f.default; });
 
     function renderList() {
@@ -195,6 +195,118 @@
       opts.appendChild(el('div', { class: 'btn-row' }, [el('button', { class: 'accent', text: 'Exportar', onclick: run })]));
     }
 
+    /* -------- Tabela de pessoas (gravada no projeto, em p.dataList) -------- */
+    function listRows() {
+      if (!p.dataList || !Array.isArray(p.dataList.rows)) p.dataList = { rows: [] };
+      return p.dataList.rows;
+    }
+    var commitTimer = null;
+    function saveList() { clearTimeout(commitTimer); commitTimer = setTimeout(function () { if (E().commit) E().commit(); }, 400); }
+
+    function listTable(fields) {
+      var rows = listRows();
+      if (!rows.length) rows.push({ on: true, values: {} });
+      var wrap = el('div', { class: 'vlist' });
+      var count = el('b');
+      var updateCount = function () {
+        var n = V.rowsToBatch(rows, fields).length;
+        count.textContent = n + (n === 1 ? ' vídeo' : ' vídeos') + (vid.mode === 'split' ? ' (' + n * 2 + ' ficheiros)' : '');
+      };
+      var table = el('table', { class: 'vtable' });
+      var head = el('tr', {}, [el('th', { class: 'c-on', title: 'Exportar esta linha' }, [allChk()]), el('th', { class: 'c-n', text: '#' })]
+        .concat(fields.map(function (f) { return el('th', { text: f.label }); })).concat([el('th', { class: 'c-x' })]));
+      table.appendChild(el('thead', {}, [head]));
+      var tbody = el('tbody');
+      table.appendChild(tbody);
+
+      function allChk() {
+        var c = el('input', { type: 'checkbox' });
+        c.checked = rows.every(function (r) { return r.on !== false; });
+        c.addEventListener('change', function () { rows.forEach(function (r) { r.on = c.checked; }); draw(); saveList(); });
+        return c;
+      }
+      /** Colar várias linhas/colunas a partir de uma célula: preenche para baixo e para a direita. */
+      function pasteAt(ri, ci, text) {
+        var data = V.dropHeader(V.parseTable(text), fields);
+        if (!data.length) return;
+        data.forEach(function (cells, k) {
+          var r = rows[ri + k] || (rows[ri + k] = { on: true, values: {} });
+          cells.forEach(function (v, j) { var f = fields[ci + j]; if (f) r.values[f.key] = v; });
+        });
+        draw(); saveList();
+      }
+      function draw() {
+        tbody.innerHTML = '';
+        rows.forEach(function (r, ri) {
+          var on = el('input', { type: 'checkbox' });
+          on.checked = r.on !== false;
+          on.addEventListener('change', function () { r.on = on.checked; tr.classList.toggle('off', !on.checked); updateCount(); saveList(); });
+          var tr = el('tr', { class: r.on === false ? 'off' : '' }, [el('td', { class: 'c-on' }, [on]), el('td', { class: 'c-n', text: String(ri + 1) })]);
+          fields.forEach(function (f, ci) {
+            var inp = el('input', { type: 'text', placeholder: f.default || f.label });
+            inp.value = r.values[f.key] == null ? '' : r.values[f.key];
+            inp.dataset.r = ri; inp.dataset.c = ci;
+            inp.addEventListener('input', function () { r.values[f.key] = inp.value; updateCount(); saveList(); });
+            inp.addEventListener('paste', function (e) {
+              var t = (e.clipboardData || window.clipboardData).getData('text');
+              if (/[\t\n]/.test(t.replace(/\s+$/, ''))) { e.preventDefault(); pasteAt(ri, ci, t); }
+            });
+            inp.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || (e.key === 'ArrowDown' && !e.altKey)) {
+                e.preventDefault();
+                if (ri === rows.length - 1 && e.key === 'Enter') { rows.push({ on: true, values: {} }); draw(); }
+                focusCell(ri + 1, ci);
+              } else if (e.key === 'ArrowUp') { e.preventDefault(); focusCell(ri - 1, ci); }
+            });
+            tr.appendChild(el('td', {}, [inp]));
+          });
+          tr.appendChild(el('td', { class: 'c-x' }, [el('button', { class: 'mini', text: '✕', title: 'Apagar linha', onclick: function () {
+            rows.splice(ri, 1); if (!rows.length) rows.push({ on: true, values: {} }); draw(); saveList();
+          } })]));
+          tbody.appendChild(tr);
+        });
+        updateCount();
+      }
+      function focusCell(r, c) {
+        var i = tbody.querySelector('input[data-r="' + r + '"][data-c="' + c + '"]');
+        if (i) { i.focus(); i.select(); }
+      }
+      draw();
+
+      var importCsv = function () {
+        pick('Importar lista (CSV ou texto)', [{ name: 'Lista', extensions: ['csv', 'tsv', 'txt'] }], '.csv,.tsv,.txt').then(function (f) {
+          if (!f) return;
+          var text = new TextDecoder('utf-8').decode(f.data);
+          if (text.indexOf('\ufffd') >= 0) text = new TextDecoder('windows-1252').decode(f.data); // CSV do Excel antigo
+          var data = V.dropHeader(V.parseTable(text), fields);
+          if (!data.length) return E().toast('O ficheiro não tem linhas.');
+          var empty = rows.length === 1 && !Object.keys(rows[0].values).some(function (k) { return rows[0].values[k]; });
+          if (empty) rows.length = 0;
+          data.forEach(function (cells) {
+            var v = {};
+            fields.forEach(function (fl, j) { if (cells[j] != null) v[fl.key] = cells[j]; });
+            rows.push({ on: true, values: v });
+          });
+          draw(); saveList();
+          E().toast(data.length + ' linha(s) importada(s) de ' + f.name);
+        }).catch(function (e) { E().toast('Erro: ' + e.message); });
+      };
+      var tools = el('div', { class: 'btn-row vtools' }, [
+        el('button', { class: 'mini', text: '+ Linha', onclick: function () { rows.push({ on: true, values: {} }); draw(); saveList(); focusCell(rows.length - 1, 0); } }),
+        el('button', { class: 'mini', text: 'Importar CSV…', onclick: importCsv }),
+        el('button', { class: 'mini', text: 'Limpar', onclick: function () {
+          if (!confirm('Apagar todas as linhas da tabela?')) return;
+          rows.length = 0; rows.push({ on: true, values: {} }); draw(); saveList();
+        } }),
+        el('span', { class: 'sp' }), count
+      ]);
+      wrap.appendChild(tools);
+      wrap.appendChild(el('div', { class: 'vtable-wrap' }, [table]));
+      wrap.appendChild(el('div', { class: 'hint', html: 'Copia as colunas do Excel (' + fields.map(function (f) { return '<code>' + f.label + '</code>'; }).join(', ') +
+        ') e cola na 1.ª célula: as linhas são criadas sozinhas. Enter passa à linha de baixo. Desmarca a caixa de uma linha para não a exportar. A tabela fica gravada no projeto.' }));
+      return wrap;
+    }
+
     function renderVideoOpts(fields) {
       var fmtSel = el('select', {}, V.FORMATS.map(function (f) { return el('option', { value: f.id, text: f.title, selected: f.id === vid.format ? '' : null }); }));
       fmtSel.value = vid.format;
@@ -222,15 +334,9 @@
         var batchChk = el('input', { type: 'checkbox' });
         batchChk.checked = vid.batchOn;
         batchChk.addEventListener('change', function () { vid.batchOn = batchChk.checked; renderOpts(); });
-        opts.appendChild(el('label', { class: 'hint', style: 'display:flex;gap:8px;align-items:center;cursor:pointer' }, [batchChk, el('span', { text: 'Um vídeo por pessoa (lista)' })]));
+        opts.appendChild(el('label', { class: 'hint', style: 'display:flex;gap:8px;align-items:center;cursor:pointer' }, [batchChk, el('span', { text: 'Um vídeo por pessoa (tabela)' })]));
         if (vid.batchOn) {
-          var ta = el('textarea', { rows: 6, placeholder: textFields.map(function (f) { return f.label; }).join(' ; ') + '\n' + textFields.map(function (f) { return f.default; }).join(' ; ') });
-          ta.value = vid.batch;
-          ta.style.width = '100%';
-          ta.addEventListener('input', function () { vid.batch = ta.value; cnt.textContent = V.parseBatch(vid.batch, textFields).length + ' vídeo(s)'; });
-          opts.appendChild(ta);
-          var cnt = el('b', { text: V.parseBatch(vid.batch, textFields).length + ' vídeo(s)' });
-          opts.appendChild(el('div', { class: 'hint' }, [cnt, el('span', { html: ' · uma pessoa por linha, valores separados por <code>;</code> pela ordem: ' + textFields.map(function (f) { return '<code>' + f.label + '</code>'; }).join(' ; ') + '. Podes colar do Excel.' })]));
+          opts.appendChild(listTable(textFields));
         } else {
           textFields.forEach(function (f) {
             var i = el(f.type === 'textarea' ? 'textarea' : 'input', { type: 'text' });
@@ -249,8 +355,8 @@
       var textFields = P.fieldsOf(p).filter(function (f) { return f.type !== 'image'; });
       var batch = null;
       if (vid.batchOn) {
-        batch = V.parseBatch(vid.batch, textFields);
-        if (!batch.length) throw new Error('A lista está vazia: escreve uma pessoa por linha.');
+        batch = V.rowsToBatch(listRows(), textFields);
+        if (!batch.length) throw new Error('A tabela está vazia: preenche pelo menos uma linha.');
       }
       var bar = el('div', { class: 'vbar' }, [el('i')]);
       var txt = el('div', { class: 'hint', text: 'A preparar…' });
