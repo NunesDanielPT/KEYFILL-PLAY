@@ -1,5 +1,9 @@
 # KEYFILL PLAY — novidades
 
+## 0.6.2
+
+- Corrigido: no Windows a exportação de vídeo podia parar logo com "Frame com tamanho inesperado (0×0)". Os desenhos vazios que o Windows entrega ao arrancar são agora ignorados
+
 ## 0.6.1
 
 - Vídeo: novo modo **Entrada e saída em 2 ficheiros** (`_ENTRADA` e `_SAIDA`). A entrada acaba parada no ar e a saída começa exatamente nesse frame: no vMix o grafismo fica no ar até tirares o overlay e só então toca a saída. Também funciona com a lista de pessoas

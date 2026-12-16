@@ -22,11 +22,29 @@ function ffmpegPath() {
   return exe; // no PATH
 }
 
+/**
+ * Próximo desenho completo da janela fora do ecrã. No Windows os primeiros desenhos (e às vezes
+ * alguns pelo meio) chegam vazios (0×0): esses são ignorados e pede-se outro. Se não vier nenhum
+ * a tempo, tenta-se uma captura direta antes de desistir.
+ */
 function nextPaint(wc, timeoutMs) {
   return new Promise((resolve, reject) => {
-    const t = setTimeout(() => { wc.removeListener('paint', on); reject(new Error('O template deixou de desenhar.')); }, timeoutMs || 8000);
-    const on = (_e, _dirty, image) => { clearTimeout(t); resolve(image); };
-    wc.once('paint', on);
+    let finished = false;
+    const done = (fn, v) => { if (finished) return; finished = true; clearTimeout(t); clearInterval(iv); wc.removeListener('paint', on); fn(v); };
+    const on = (_e, _dirty, image) => {
+      if (!image || image.isEmpty()) return;
+      const s = image.getSize();
+      if (s.width > 0 && s.height > 0) done(resolve, image);
+    };
+    const iv = setInterval(() => { if (!wc.isDestroyed()) wc.invalidate(); }, 40);
+    const t = setTimeout(async () => {
+      try {
+        const img = await wc.capturePage();
+        if (img && !img.isEmpty() && img.getSize().width > 0) return done(resolve, img);
+      } catch (e) { /* segue para o erro */ }
+      done(reject, new Error('O template não desenhou nenhuma imagem. Experimenta desligar a aceleração por hardware em Definições › Desempenho.'));
+    }, timeoutMs || 6000);
+    wc.on('paint', on);
     wc.invalidate();
   });
 }
@@ -127,8 +145,7 @@ class VideoExport {
       await win.webContents.executeJavaScript(
         'window.kf.comp.scrollOffset=' + plan[0].scroll + ';window.kf.comp.seek(' + plan[0].frame + ');' +
         'new Promise((r)=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))');
-      await nextPaint(win.webContents);
-      await nextPaint(win.webContents);
+      for (let i = 0; i < 3; i++) await nextPaint(win.webContents, 15000);
       for (const step of plan) {
         if (this.cancelled) break;
         await win.webContents.executeJavaScript(
