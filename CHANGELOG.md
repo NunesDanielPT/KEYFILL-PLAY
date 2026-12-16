@@ -1,5 +1,10 @@
 # KEYFILL PLAY — novidades
 
+## 0.6.1
+
+- Vídeo: novo modo **Entrada e saída em 2 ficheiros** (`_ENTRADA` e `_SAIDA`). A entrada acaba parada no ar e a saída começa exatamente nesse frame: no vMix o grafismo fica no ar até tirares o overlay e só então toca a saída. Também funciona com a lista de pessoas
+- Corrigido: o primeiro frame de um vídeo que começa a meio da animação (só a saída) podia sair vazio
+
 ## 0.6.0
 
 - **Exportar vídeo com transparência** (Exportar › Vídeo com transparência), com a animação completa:

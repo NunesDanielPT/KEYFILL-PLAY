@@ -205,13 +205,17 @@
       modeSel.value = vid.mode;
       modeSel.addEventListener('change', function () { vid.mode = modeSel.value; renderOpts(); });
       opts.appendChild(row('O que exportar', modeSel));
-      if (vid.mode !== 'timeline') {
+      if (vid.mode !== 'timeline' && vid.mode !== 'split') {
         var hold = el('input', { type: 'number', value: vid.hold, min: 0, max: 3600, step: 0.5 });
         hold.addEventListener('change', function () { vid.hold = Math.max(0, Number(hold.value) || 0); renderOpts(); });
         opts.appendChild(row('Tempo no ar (s)', hold));
       }
-      var plan = V.framePlan(p, vid.mode, vid.hold);
-      opts.appendChild(el('div', { class: 'hint', html: 'Duração: <b>' + (plan.length / p.fps).toFixed(2) + ' s</b> (' + plan.length + ' frames) · ' + p.width + '×' + p.height + ' · ' + p.fps + ' fps' +
+      if (vid.mode === 'split') {
+        opts.appendChild(el('div', { class: 'hint', html: 'Saem dois ficheiros por vídeo: <b>_ENTRADA</b> (acaba parado no ar) e <b>_SAIDA</b> (começa nesse mesmo frame). ' +
+          'No vMix a entrada fica no ar até tirares o overlay e aí toca a saída.' }));
+      }
+      var plan = { length: V.planLength(p, vid.mode, vid.hold) };
+      opts.appendChild(el('div', { class: 'hint', html: (vid.mode === 'split' ? 'Total' : 'Duração') + ': <b>' + (plan.length / p.fps).toFixed(2) + ' s</b> (' + plan.length + ' frames) · ' + p.width + '×' + p.height + ' · ' + p.fps + ' fps' +
         (vid.mode !== 'timeline' ? ' · fica parado no frame ' + V.holdFrame(p) + (V.outroFrame(p) == null ? ' (sem Outro marcado: sai ao contrário)' : '') : '') }));
       var textFields = fields.filter(function (f) { return f.type !== 'image'; });
       if (textFields.length) {

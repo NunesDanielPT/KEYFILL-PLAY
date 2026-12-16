@@ -68,6 +68,15 @@ O alinhamento grava-se sozinho; **Guardar…** e **Abrir…** usam ficheiros `.k
 
 O template expõe as funções globais `play()`, `next()`, `stop()` e `update(dados)`. `update` aceita JSON (`{"_nome":"Ana"}`), um objeto ou o XML do CasparCG.
 
+## Vídeo no vMix: fica no ar até tirares o overlay
+
+1. Exportar › Vídeo com transparência › ProRes 4444 › **Entrada e saída em 2 ficheiros**. Saem `<nome>_ENTRADA.mov` e `<nome>_SAIDA.mov`.
+2. No vMix adiciona os dois como inputs de vídeo. Em cada um: **Auto Play** e **Auto Restart** ligados, **Loop** desligado.
+3. Transição **Cut** nos dois canais de overlay usados (ex.: Overlay 1 e 2).
+4. No input `_ENTRADA` › Triggers: **OnTransitionOut** → `OverlayInput2In` com o input `_SAIDA`.
+5. No input `_SAIDA` › Triggers: **OnCompletion** → `OverlayInput2Out`.
+6. No ar: carregas em Overlay 1 com a `_ENTRADA` — anima e fica parada no último frame. Quando voltares a carregar em Overlay 1 para a tirar, a `_SAIDA` arranca no mesmo frame e anima a saída; no fim o Overlay 2 desliga-se sozinho.
+
 ## Código nas ações
 
 No **Código ao carregar** (composição) ou num marcador **Código**:

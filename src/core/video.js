@@ -23,6 +23,7 @@
   ];
 
   var MODES = [
+    { id: 'split', title: 'Entrada e saída em 2 ficheiros (vMix: fica no ar até tirares)' },
     { id: 'full', title: 'Entrada, fica no ar e saída' },
     { id: 'in', title: 'Só a entrada (acaba parado no ar)' },
     { id: 'out', title: 'Só a saída (começa parado no ar)' },
@@ -124,6 +125,27 @@
     return args;
   }
 
+  /**
+   * Trabalhos a desenhar. No modo "split" cada vídeo dá dois ficheiros: _ENTRADA (acaba parado no
+   * frame do ar) e _SAIDA (começa exatamente nesse frame), sem tempo no ar. Devolve [{ base, data, mode, hold }].
+   */
+  function expandJobs(jobs, mode, holdSeconds) {
+    var out = [];
+    jobs.forEach(function (j) {
+      if (mode === 'split') {
+        out.push({ base: j.base + '_ENTRADA', data: j.data, mode: 'in', hold: 0 });
+        out.push({ base: j.base + '_SAIDA', data: j.data, mode: 'out', hold: 0 });
+      } else out.push({ base: j.base, data: j.data, mode: mode, hold: holdSeconds });
+    });
+    return out;
+  }
+
+  /** Total de frames de um modo (os dois ficheiros, no modo split). */
+  function planLength(project, mode, holdSeconds) {
+    if (mode === 'split') return framePlan(project, 'in', 0).length + framePlan(project, 'out', 0).length;
+    return framePlan(project, mode, holdSeconds).length;
+  }
+
   /** Nome de ficheiro seguro (sem / \ : * ? " < > |). */
   function safeName(s) {
     return String(s || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) || 'video';
@@ -161,6 +183,6 @@
   return {
     FORMATS: FORMATS, MODES: MODES, formatById: formatById,
     outroFrame: outroFrame, holdFrame: holdFrame, framePlan: framePlan,
-    ffmpegArgs: ffmpegArgs, outputPaths: outputPaths, parseBatch: parseBatch, safeName: safeName
+    ffmpegArgs: ffmpegArgs, outputPaths: outputPaths, expandJobs: expandJobs, planLength: planLength, parseBatch: parseBatch, safeName: safeName
   };
 });

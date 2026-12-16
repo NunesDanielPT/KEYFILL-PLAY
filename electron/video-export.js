@@ -54,36 +54,38 @@ class VideoExport {
   async run(opts) {
     const { project, format } = opts;
     const fmt = V.formatById(format);
-    const plan = V.framePlan(project, opts.mode, opts.holdSeconds);
-    if (!plan.length) throw new Error('Não há frames para exportar.');
-    const w = project.width, h = project.height;
+    const jobs = V.expandJobs(opts.jobs, opts.mode, opts.holdSeconds);
+    const plans = jobs.map((j) => V.framePlan(project, j.mode, j.hold));
+    if (!plans.every((pl) => pl.length)) throw new Error('Não há frames para exportar.');
     const tmp = path.join(app.getPath('temp'), 'keyfill-video-' + Date.now() + '.html');
     fs.writeFileSync(tmp, opts.html, 'utf8');
     const done = [];
-    const total = plan.length * opts.jobs.length;
+    const total = plans.reduce((a, pl) => a + pl.length, 0);
     let count = 0;
+    let frames = 0;
     const started = Date.now();
     try {
-      for (let j = 0; j < opts.jobs.length; j++) {
+      for (let j = 0; j < jobs.length; j++) {
         if (this.cancelled) break;
-        const job = opts.jobs[j];
+        const job = jobs[j];
         const outs = V.outputPaths(format, job.base);
         if (fmt.folder) fs.mkdirSync(job.base, { recursive: true });
         else fs.mkdirSync(path.dirname(outs[0]), { recursive: true });
-        await this._one(tmp, project, plan, fmt, outs, job.data || {}, () => {
+        await this._one(tmp, project, plans[j], fmt, outs, job.data || {}, () => {
           count++;
           if (opts.onProgress && (count % 3 === 0 || count === total)) {
             const el = (Date.now() - started) / 1000;
-            opts.onProgress({ job: j + 1, jobs: opts.jobs.length, name: path.basename(job.base), done: count, total, eta: Math.round(el / count * (total - count)) });
+            opts.onProgress({ job: j + 1, jobs: jobs.length, name: path.basename(job.base), done: count, total, eta: Math.round(el / count * (total - count)) });
           }
         });
+        frames += plans[j].length;
         done.push(fmt.folder ? job.base : outs[0]);
       }
     } finally {
       fs.unlink(tmp, () => {});
     }
     if (this.cancelled) throw new Error('Exportação cancelada.');
-    return { paths: done, frames: plan.length, seconds: plan.length / (project.fps || 25) };
+    return { paths: done, frames, seconds: frames / (project.fps || 25) };
   }
 
   async _one(tmp, project, plan, fmt, outs, data, tick) {
@@ -121,6 +123,12 @@ class VideoExport {
       exited.catch(() => {}); // tratado no fim
       proc.stdin.on('error', () => {});
       const bytes = w * h * 4;
+      // aquecimento: o primeiro desenho depois de abrir a página pode chegar atrasado; deita-se fora
+      await win.webContents.executeJavaScript(
+        'window.kf.comp.scrollOffset=' + plan[0].scroll + ';window.kf.comp.seek(' + plan[0].frame + ');' +
+        'new Promise((r)=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))');
+      await nextPaint(win.webContents);
+      await nextPaint(win.webContents);
       for (const step of plan) {
         if (this.cancelled) break;
         await win.webContents.executeJavaScript(

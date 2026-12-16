@@ -51,3 +51,14 @@ test('lista de pessoas: um vídeo por linha', () => {
   assert.deepEqual(rows[1].data, { _nome: 'Rui Sá', _cargo: 'Presidente' });
   assert.equal(rows[2].name, 'Joana Ribeiro (2)');
 });
+
+test('entrada e saída em 2 ficheiros: a saída começa no frame onde a entrada parou', () => {
+  const p = proj([{ type: 'outro', frame: 60 }]);
+  const jobs = V.expandJobs([{ base: '/t/INA', data: { _nome: 'A' } }], 'split', 5);
+  assert.deepEqual(jobs.map((j) => [j.base, j.mode, j.hold]), [['/t/INA_ENTRADA', 'in', 0], ['/t/INA_SAIDA', 'out', 0]]);
+  const a = V.framePlan(p, 'in', 0), b = V.framePlan(p, 'out', 0);
+  assert.equal(a[a.length - 1].frame, 60);
+  assert.equal(b[0].frame, 60);
+  assert.equal(V.planLength(p, 'split', 5), a.length + b.length);
+  assert.equal(V.expandJobs([{ base: 'x' }], 'full', 3)[0].hold, 3);
+});
